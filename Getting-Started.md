@@ -101,7 +101,7 @@ Now let's implement a very simple email sending.
         \Illuminate\Support\Facades\Mail::send([], [], function ($message) {
             $message->to($this->user->email)
                     ->subject('My first email')
-                    ->html('<h1>This is an HTML email</h1><p>Content of the email goes here</p>');
+                    ->html('<h1>Hello!</h1><p>This is my first email</p>');
         });
     }
 ```
@@ -131,7 +131,7 @@ Now you can use your setting to set the sender :
             $message->to($this->user->email)
                 ->from($setting['from'])
                 ->subject('My first email')
-                ->html('<h1>This is an HTML email</h1><p>Content of the email goes here</p>');
+                ->html('<h1>Hello!</h1><p>This is my first email</p>');
         });
     }
 ```
