@@ -8,3 +8,4 @@ This library can be used for any type of action that requires customization.
 
 ## Table of contents
 * [Installation](Installation)
+* [Getting Started](Getting-Started)
