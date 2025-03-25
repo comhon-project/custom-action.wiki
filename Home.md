@@ -9,3 +9,8 @@ This library can be used for any type of action that requires customization.
 ## Table of contents
 * [Installation](Installation)
 * [Getting Started](Getting-Started)
+* [Settings](Settings)
+* [Bindings](Bindings)
+* [Actions Triggered From Events](Actions-Triggered-From-Events)
+* [Customization API](Customization-API)
+* [Library Configuration](Library-Configuration)
