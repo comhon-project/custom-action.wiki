@@ -7,10 +7,4 @@ For example, suppose your application is a CRM. Your back-office users want to c
 This library can be used for any type of action that requires customization.
 
 ## Table of contents
-* [Installation](https://github.com/comhon-project/custom-action/wiki/Installation)
-* [Installation](/comhon-project/custom-action/wiki/Installation)
-* [Installation](comhon-project/custom-action/wiki/Installation)
-* [Installation](/wiki/Installation)
-* [Installation](wiki/Installation)
-* [Installation](/Installation)
 * [Installation](Installation)
