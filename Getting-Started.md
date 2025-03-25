@@ -42,6 +42,7 @@ The only thing you need to do is define your settings schema:
 * This allows any client library that consumes your API to build generic forms to store settings.
 * This allows validating inputs from the API before storing them.
 
+## Customize your Action
 Let's start with an example to have a better insight. Let's generate an action : 
 ```bash
 php artisan custom-action:generate SendMyFirstEmail --callable=manually
