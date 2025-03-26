@@ -6,7 +6,7 @@ An action is the main concept to understand. An action is made up of two parts:
 * A callable action class that will handle the action.
 * An Eloquent Model action stored in the database with a `type` attribute.
 
-Both are associated by mapping the callable class name and the `type` of the Eloquent model (for more information, see [model resolver](Library-Core#model-resolver)).
+Both are associated by mapping the callable class name and the `type` of the Eloquent model (for more information, see [Model Resolver](Library-Core#model-resolver)).
 
 The Eloquent Model action has associated settings stored in the database. These settings will be usable inside the callable action class.
 
