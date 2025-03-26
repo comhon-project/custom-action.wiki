@@ -127,6 +127,7 @@ Now you can use your setting to set the sender :
 ```php
     public function handle()
     {
+        // retrieve settings from database
         $setting = $this->getSetting();
 
         \Illuminate\Support\Facades\Mail::send([], [], function ($message) {
@@ -153,7 +154,10 @@ Now you can use your setting to set the subject and the email body :
 ```php
     public function handle()
     {
+        // retrieve settings from database
         $setting = $this->getSetting();
+
+        // retrieve localized settings from database (throw exception if not found)
         $localizedSetting = $this->getLocalizedSettingOrFail($this->user->preferredLocale);
 
         \Illuminate\Support\Facades\Mail::send([], [], function ($message) {
