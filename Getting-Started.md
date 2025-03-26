@@ -2,20 +2,26 @@
 
 ## Action
 
-An action is the main concept to understand. An action is a simple callable class, and it has associated settings stored in the database. There are two kinds of actions: **Manual Actions** and **Actions Triggered From Events**.  
+An action is the main concept to understand. An action is made up of two parts:
+* A callable action class that will handle the action.
+* An Eloquent Model action stored in the database with a `type` attribute.
 
-Settings allow actions to be customized and will be editable for users who have access to your API. (Nothing to do, the API is already ready to use!).
+Both are associated by mapping the callable class name and the `type` of the Eloquent model (for more information, see [model resolver](Library-Core#model-resolver)).
+
+The Eloquent Model action has associated settings stored in the database. These settings will be usable inside the callable action class.
+
+There are two kinds of actions: **Manual Actions** and **Actions Triggered From Events**.
 
 ### Manual Actions
 
-A manual action is an action that will be called statically in the code. For example, on your website, you have a button "send an invoice via email", the client will call an API, and on the server, the action will be called.
+A manual action is an action that will be called statically in the code. For example, on your application, you have a button "send an invoice via email", the client will call an API, and on the server, the action will be called.
 
 ```php
 // something like
-SendMyFirstEmail::dispatch($invoice);
+(new SendInvoiceEmail($invoice))->handle();
 
-// or
-(new SendMyFirstEmail($invoice))->handle();
+// or if your action is dispatchable
+SendInvoiceEmail::dispatch($invoice);
 ```
 
 ### Actions Triggered From Events
