@@ -20,11 +20,13 @@ SendMyFirstEmail::dispatch($invoice);
 
 ### Actions Triggered From Events
 
-An action triggered from an [event](https://laravel.com/docs/master/events) is not called statically but is triggered when a particular event is dispatched. You can configure any action to be triggered on any event as long as it has been allowed.
+An action that can be triggered from an [event](https://laravel.com/docs/master/events), also called an **event action**, is not called statically but is triggered when a particular event is dispatched. You can configure any action to be triggered on any event as long as it has been allowed.
+
+In this chapter we will only explain manual actions, because they are easier to use. We recommend getting comfortable with manual actions before learning more about event actions.
 
 ## Creating Action Class
 
-You may generate an action class using the `custom-action:generate` Artisan command. The generated action will be placed in the `app/Actions/CustomActions` directory. If this directory does not exist in your application, Laravel will create it for you:
+You can generate an action class using the `custom-action:generate` Artisan command. The generated action will be placed in the `app/Actions/CustomActions` directory. If this directory does not exist in your application, Laravel will create it for you:
 
 ```bash
 php artisan custom-action:generate SendMyFirstEmail
