@@ -15,3 +15,4 @@ This library can be used for any type of action that requires customization.
 * [Customization API](Customization-API)
 * [Built-in Actions](Built‐in-Actions)
 * [Library Configuration](Library-Configuration)
+* [Library Core](Library-Core)
