@@ -165,4 +165,9 @@ Now you can use your setting to set the subject and the email body :
 
 That's it! Your action is customized! Pretty easy, right?
 
-Note: Of course, as long as the settings have not been correctly saved, the action will fail. For more details about how to configure settings, please see [Customization API](Customization-API)
+But wait! Actually, there are two more steps to complete before making your action callable successfully:  
+* You must register your action with the model resolver.
+  * See [Model Resolver](Library-Core#model-resolver) to learn how to register an action and why we need this.
+* The settings values must be stored in the database.
+  * See [Settings](Settings) to learn more about what settings are and how they work.  
+  * See [Customization API](Customization-API) to learn how to configure settings through the API.  
