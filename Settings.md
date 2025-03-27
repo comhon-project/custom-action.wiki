@@ -118,7 +118,7 @@ Note: If you want to share the Settings schema through the API, you should not u
 
 ## Retrieve settings when handling action
 
-In your action class, just call the method `$this->getSetting()`, it will return the default settings or a scoped settings.
+In your callable action, you don't have to worry about how to select default settings or scoped settings; the correct ones will be retrieved by simply calling `$this->getSetting()` and `$this->getLocalizedSetting()`.
 
 ```php
 class SendMyFirstEmail implements CustomActionInterface
