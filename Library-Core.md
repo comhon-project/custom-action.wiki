@@ -17,5 +17,3 @@ a
 a  
 a  
 ## Model Resolver
-
-## Scoped Setting Resolver
