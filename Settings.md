@@ -41,7 +41,7 @@ Scoped settings are settings that you want to apply only in certain situations. 
 Normally, scoped settings are configurable through the Customization API. However, for explanation purposes, we will create one using Eloquent Model.
 
 ```php
-use Comhon\CustomAction\Models\DefaultSetting;
+use Comhon\CustomAction\Models\ScopedSetting;
 
 $scopedSetting = new ScopedSetting([
     'name' => 'vip-scope',
@@ -62,7 +62,59 @@ is_vip ✅
 company.office.address ✅
 ```
 
-Unlike default settings, you can associate as many scoped settings as you want to your action.
+Unlike default settings, you can associate as many scoped settings as you want to an action.
+
+## Localized Settings
+
+Localized settings are settings that are configured according a locale. They can be associated to a default setting or a scoped setting.
+
+Normally, localized settings are configurable through the Customization API. However, for explanation purposes, we will create one using Eloquent Model.
+
+```php
+use Comhon\CustomAction\Models\LocalizedSetting;
+
+$localizedSetting = new LocalizedSetting([
+    'locale' => 'fr',
+    'settings' => [
+        'subject' => 'Mon premier email',
+        'body' => '<p>Bonjour! voici mon premier email</p>',
+    ],
+]);
+$localizedSetting->localizable()->associate($setting);
+$localizedSetting->save();
+```
+
+you can associate as many localized settings as you want to a setting.
+
+## Define settings on your callable action
+
+In order to be able to configure settings through the Customization API and to use settings in your callable action, you must define settings schemas in your callable action.
+
+```php
+class SendMyFirstEmail implements CustomActionInterface
+{
+    use InteractWithSettingsTrait,
+        CallableManually;
+
+    public static function getSettingsSchema(?string $eventClassContext = null): array
+    {
+        return [
+            'from' => 'required|email'
+        ];
+    }
+
+    public static function getLocalizedSettingsSchema(?string $eventClassContext = null): array
+    {
+        return [
+            'subject' => 'required|string',
+            'body' => 'required|string',
+        ];
+    }
+```
+
+The returned array MUST follow Laravel's [validation](https://laravel.com/docs/master/validation) logic.
+
+Note: If you want to share the Settings schema through the API, you should not use callback validations, as they cannot be transmitted through the JSON format.
 
 ## Retrieve settings when handling action
 
@@ -77,6 +129,13 @@ class SendMyFirstEmail implements CustomActionInterface
     public function handle()
     {
         $setting = $this->getSetting();
+
+        // nullable
+        $localizedSetting = $this->getLocalizedSetting('fr');
+
+        // not nullable
+        $localizedSetting = $this->getLocalizedSettingOrFail('fr');
+        
         // ...
     }
 }
