@@ -89,8 +89,11 @@ Note: If you want to use scoped settings, your action class must implement `HasB
 Sometimes a called action may have bindings that match several scoped settings. By default, an exception is thrown, but you can define your own "scoped settings resolver" to give your action the chance to choose the right scope and complete successfully. To do so, you will need to define a function called `resolveScopedSettings` that returns an instance of `Illuminate\Database\Eloquent\Model\Setting`. It will be called with an array of possible settings as the first parameter.
 
 ```php
+class SendMyFirstEmail implements CustomActionInterface
+{
     public function resolveScopedSettings($possibleSettings)
     {
         return reset($possibleSettings); // return the first setting
     }
+}
 ```
