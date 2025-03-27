@@ -125,10 +125,6 @@ You may want the email sender to be customizable. To do so, Just add needed sett
     }
 ```
 
-The returned array MUST follow Laravel's [validation](https://laravel.com/docs/master/validation) logic.
-
-Note: If you want to share the Settings schema through the API, you should not use callback validations, as they cannot be transmitted through the JSON format.
-
 Now you can use your setting to set the sender :
 ```php
     public function handle()
