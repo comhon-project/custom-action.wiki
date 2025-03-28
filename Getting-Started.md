@@ -1,20 +1,20 @@
 # Getting Started
 
-## Action
+## Custom Action
 
-An action is the main concept to understand. An action is made up of two parts:
-* A callable action class that will handle the action.
+A custom action is the main concept to understand. A custom action is made up of two parts:
+* A callable action class that will handle the action (ex: send an email).
 * An Eloquent Model action stored in the database with a `type` attribute.
 
-Both are associated by mapping the callable class name and the `type` of the Eloquent model (for more information, see [Model Resolver](Library-Core#model-resolver)).
+Both are associated by mapping the callable class name and the `type` value of the Eloquent model (for more information, see [Model Resolver](Library-Core#model-resolver)).
 
 The Eloquent Model action has associated settings stored in the database. These settings will be usable inside the callable action class.
 
-There are two kinds of actions: **Manual Actions** and **Actions Triggered From Events**.
+There are two kinds of custom actions: **Manual Actions** and **Actions Triggered From Events**.
 
 ### Manual Actions
 
-A manual action is an action that will be called statically in the code. For example, on your application, you have a button "send an invoice via email", the client will call an API, and on the server, the action will be called.
+A manual action is an action that will be invoked directly in the code (in a service or a controller, etc...).
 
 ```php
 // something like
@@ -26,7 +26,7 @@ SendInvoiceEmail::dispatch($invoice);
 
 ### Actions Triggered From Events
 
-An action that can be triggered from an [event](https://laravel.com/docs/master/events), also called an **event action**, is not called statically but is triggered when a particular event is dispatched. You can configure any action to be triggered on any event as long as it has been allowed.
+An action that can be triggered from an [event](https://laravel.com/docs/master/events), also called an **event action**, is triggered when a particular event is dispatched. You can configure any action to be triggered on any event as long as it has been allowed.
 
 In this chapter we will only explain manual actions, because they are easier to use. We recommend getting comfortable with manual actions before learning more about event actions.
 
@@ -113,7 +113,7 @@ Now let's implement a very simple email sending.
         });
     }
 ```
-As you can see, the email definition is completely static. So now let's do the customization!
+As you can see, the email definition is completely hardcoded. So now let's do the customization!
 
 You may want the email sender to be customizable. To do so, Just add needed settings in the `getSettingsSchema` function.
 ```php
