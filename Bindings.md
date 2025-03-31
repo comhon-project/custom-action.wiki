@@ -98,9 +98,9 @@ The method `getBindingSchema` will expose, through the Customization API, which 
 
 ### Determine which scoped settings to choose
 
-As we have seen [here](Settings#scoped-settings), you can defined scoped settings that are chosen according to the bindings.
+As we have seen [here](Settings#scoped-settings), you can defined scoped settings that are selected according to the bindings.
 
-So, for example, if you define a binding like
+For example, inside an action, if you define a binding like
 ```php
     public static function getBindingSchema(): array
     {
@@ -128,6 +128,37 @@ You may define a scoped setting with the following scope :
 }
 ```
 
+Within the action, if you call `$this->getSetting()` and if the user is a VIP for the current action instance, the scoped settings with `"user.is_vip": true` will be selected.
+
 ### Determine which event listener to execute (for event actions)
 
-As we have seen here (TODO), you can define event listeners that are executed according to the bindings. Please see the previous chapter; it works exactly the same, except that the scope is defined on the event listener.
+As we have seen here (TODO), you can define event listeners that are executed according to the bindings.
+
+For example, inside an event, if you define a binding like
+```php
+    public static function getBindingSchema(): array
+    {
+        return [
+            // ...
+            'user.is_vip' => 'required|boolean',
+            // ...
+        ];
+    }
+    
+    public function getBindingValues(): array
+    {
+        return [
+            // ...
+            'user' => $this->user, // must contains at least is_vip property
+            // ...
+        ];
+    }
+```
+
+You may define a event listener with the following scope : 
+```json
+{
+    "user.is_vip": true
+}
+```
+An event listener with the previous scope will be executed only if the event instance has a VIP user.
