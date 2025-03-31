@@ -86,7 +86,7 @@ class RegisteredUser implements CustomEventInterface, HasBindingsInterface
 
 ### Inject values into settings
 
-For Example your application have an action that send an email, and in the settings of this action, you may customize the email content with an HTML template. It would be nice to have variable substitution. Something like : 
+For Example your application have an action that send an email, and in the settings of this action, you can customize the email content with an HTML template. It would be nice to have variable substitution. Something like : 
 
 ```php
 <h1>Welcome {{ user.name }}</h1>
