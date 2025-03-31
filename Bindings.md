@@ -155,7 +155,7 @@ For example, inside an event, if you define a binding like
     }
 ```
 
-You may define a event listener with the following scope : 
+You may define an event listener with the following scope : 
 ```json
 {
     "user.is_vip": true
