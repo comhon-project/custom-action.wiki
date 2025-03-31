@@ -62,7 +62,7 @@ is_vip ✅
 company.office.address ✅
 ```
 
-To be selected, all key-value pairs in the scope of a `ScopedSetting` must match [Bindings](Bindings).  
+To be selected, all key-value pairs in the scope of a `ScopedSetting` must match [Bindings](Bindings) when handling an action.  
 
 You can associate as many `ScopedSetting` as you want to an action.
 
