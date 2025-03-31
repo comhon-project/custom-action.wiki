@@ -62,7 +62,9 @@ is_vip ✅
 company.office.address ✅
 ```
 
-Unlike default settings, you can associate as many scoped settings as you want to an action.
+All key-value pairs in the scope must match [Bindings](Bindings).
+
+You can associate as many ScopedSetting as you want to an action.
 
 ## Localized Settings
 
