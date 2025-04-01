@@ -162,3 +162,62 @@ You may define an event listener with the following scope :
 }
 ```
 An event listener with the previous scope will be executed only if the event instance has a VIP user.
+
+### Interact with Bindings  
+
+In an action, you may need to interact with bindings, such as applying variable substitution in action settings. To retrieve all binding values defined in the action and potentially in the event (if the action is triggered by an event), you should use the `getAllBindings` method.  
+
+When calling this method:  
+* Translations may be automatically injected into the returned array (see the following chapter).  
+* Bindings may be validated to prevent the use of invalid data or leakage of sensitive information.  
+
+### Translatable bindings
+
+You can define bindings as translatable. To do so, your action or event must implement the `HasTranslatableBindingsInterface`. You also need to implement the `getTranslatableBindings` method, which should return a list of all bindings that should be translatable.  
+
+Each key must be a binding and each value can be a string or a callback.
+
+```php
+
+    public static function getTranslatableBindings(): array
+    {
+        return [
+            'user.civility' => '',
+            'user.preferred_week_day' => 'days.',
+            'user.nationalities.*.name' => 'nationalities.',
+            'user.validated' => fn ($value, $locale) => match ($value) {
+                true => $locale == 'fr' ? 'oui' : 'yes',
+                false => $locale == 'fr' ? 'non' : 'no',
+            },
+        ];
+    }
+```
+
+If a string is defined as value, it will be used as prefix to find the translation using Laravel [localization](https://laravel.com/docs/master/localization).
+
+To have a better insight, let's see some examples : 
+* `'user.civility' => ''`
+  * if the corresponding binding value is `mr` the translation will be found using `__('mr')`
+  * if the corresponding binding value is `ms` the translation will be found using `__('ms')`
+* `'user.preferred_week_day' => ''`
+  * if the corresponding binding value is `1` the translation will be found using `__('days.1')`
+  * if the corresponding binding value is `7` the translation will be found using `__('days.7')`
+* `'user.nationalities.*.name' => 'nationalities.'`
+  * the previous method to find translation will be used automatically for each nationalities
+
+To access the bindings translation, you will have to call the function `translate()` on a translated binding obtained via `getAllBindings`.
+
+```php
+// in your action
+$bindings = $this->getAllBindings(true, true);
+
+// raw value
+$raw = $bindings['user']['civility']->value;
+
+App::setLocale('en');
+$translated = $bindings['user']['civility']->translate();
+
+// with the same instance, you can get the translation from another locale
+App::setLocale('fr');
+$translated = $bindings['user']['civility']->translate();
+```
