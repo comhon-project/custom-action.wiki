@@ -199,7 +199,7 @@ To have a better insight, let's see some examples :
 * `'user.civility' => ''`
   * if the corresponding binding value is `mr` the translation will be found using `__('mr')`
   * if the corresponding binding value is `ms` the translation will be found using `__('ms')`
-* `'user.preferred_week_day' => ''`
+* `'user.preferred_week_day' => 'days.'`
   * if the corresponding binding value is `1` the translation will be found using `__('days.1')`
   * if the corresponding binding value is `7` the translation will be found using `__('days.7')`
 * `'user.nationalities.*.name' => 'nationalities.'`
