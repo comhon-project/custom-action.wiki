@@ -220,4 +220,7 @@ $translated = $bindings['user']['civility']->translate();
 // with the same instance, you can get the translation from another locale
 App::setLocale('fr');
 $translated = $bindings['user']['civility']->translate();
+
+$first = $bindings['user']['nationalities'][0]['name']->translate() ?? null;
+$second = $bindings['user']['nationalities'][1]['name']->translate() ?? null;
 ```
