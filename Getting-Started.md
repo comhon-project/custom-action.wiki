@@ -41,7 +41,7 @@ Use the help option to see all available options
 ```bash
 php artisan custom-action:generate -h
 ```
-The generated action implements `CustomActionInterface` and uses some essential traits that will permit you to easily interact with your action settings and bindings.
+The generated action implements `CustomActionInterface` and uses some essential traits that will permit you to easily interact with your action settings and context.
 
 ## Settings
 Settings allow actions to be customized and will be editable for users who have access to your API. (Nothing to do—the API is already ready to use!)  
@@ -64,7 +64,7 @@ declare(strict_types=1);
 namespace App\Actions\CustomActions;
 
 use Comhon\CustomAction\Actions\CallableManually;
-use Comhon\CustomAction\Actions\InteractWithBindingsTrait;
+use Comhon\CustomAction\Actions\InteractWithContextTrait;
 use Comhon\CustomAction\Actions\InteractWithSettingsTrait;
 use Comhon\CustomAction\Contracts\CustomActionInterface;
 use Illuminate\Bus\Queueable;
@@ -79,7 +79,7 @@ class SendMyFirstEmail implements CustomActionInterface
         Queueable,
         InteractsWithQueue,
         SerializesModels,
-        InteractWithBindingsTrait,
+        InteractWithContextTrait,
         InteractWithSettingsTrait,
         CallableManually;
 
