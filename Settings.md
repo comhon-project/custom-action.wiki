@@ -62,7 +62,7 @@ is_vip ✅
 company.office.address ✅
 ```
 
-To be selected, all key-value pairs in the scope of a `ScopedSetting` must match [Bindings](Bindings) when handling an action.  
+To be selected, all key-value pairs in the scope of a `ScopedSetting` must match the [Context](Context) when handling an action.  
 
 You can associate as many `ScopedSetting` as you want to an action.
 
@@ -143,11 +143,11 @@ class SendMyFirstEmail implements CustomActionInterface
 }
 ```
 
-Note: If you want to use scoped settings, your action class must implement `HasBindingsInterface`. Indeed, the values defined in the `scope` property are compared to the bindings defined in the action class to find the right scoped settings. For more details about bindings, please see [Bindings](Bindings).
+Note: If you want to use scoped settings, your action class must implement `ExposeContextInterface`. Indeed, the values defined in the `scope` property are compared to the context defined in the action class to find the right scoped settings. For more details about context, please see [Context](Context).
 
 ## Scoped Settings conflicts
 
-Sometimes a called action may have bindings that match several scoped settings. By default, an exception is thrown, but you can define your own "scoped settings resolver" to give your action the chance to choose the right scope and complete successfully. To do so, you will need to define a function called `resolveScopedSettings` that must return an instance of `Illuminate\Database\Eloquent\Model\Setting`. It will be called with an array of possible settings as the first parameter.
+Sometimes a called action may have a context that match several scoped settings. By default, an exception is thrown, but you can define your own "scoped settings resolver" to give your action the chance to choose the right scope and complete successfully. To do so, you will need to define a function called `resolveScopedSettings` that must return an instance of `Illuminate\Database\Eloquent\Model\Setting`. It will be called with an array of possible settings as the first parameter.
 
 ```php
 use Illuminate\Database\Eloquent\Model\Setting;
