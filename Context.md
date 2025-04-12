@@ -125,11 +125,18 @@ An event listener with the previous scope will be executed only if the event ins
 
 ### Interact with Context
 
-During an action handling, you may need to interact with context, such as applying variable substitution in action settings. To retrieve all context values that can be exposed defined in the action and potentially in the event (if the action is triggered by an event), you should use the `getExposedContext` method.  
+During an action handling, you may need to interact with context. To retrieve all context values that can be exposed, you should use the `getExposedContext` method. The returned array will contain context defined in the action and potentially the context defined in the event, if the action is triggered by an event.
 
 When You call this method:  
 * Translations may be automatically injected into the returned array (see the Translatable Context chapter).  
 * Context may be validated to prevent the use of invalid data or leakage of sensitive information.  
+
+```php
+// in your action
+$withTranslations = true;
+$validated = true;
+$context = $this->getExposedContext($withTranslations, $validated);
+```
 
 #### Example
 
@@ -141,7 +148,7 @@ For Example your application have an action that send an email, and in the setti
 <a href="{{ url }}" target="_blank">Click here</a>
 ```
 
-The method `getContextSchema` will expose, through the Customization API, which values can be used and what they are. This makes it easy to define settings with variable substitution. And During the action handling you will be able to easily replace variables in your template using context values retrieved with the `getExposedContext` method.
+The method `getContextSchema` will expose, through the Customization API, which values can be used and what they are. This makes it easy to define HTML template with variables as setting. And During the action handling you will be able to easily replace variables in your template using context values retrieved with the `getExposedContext` method.
 
 ## Translatable Context
 
@@ -182,8 +189,7 @@ To access the context translation, you will have to call the function `translate
 
 ```php
 // in your action
-$withTranslations = true;
-$context = $this->getExposedContext($withTranslations);
+$context = $this->getExposedContext(true);
 
 // raw value
 $raw = $context['user']['civility']->value;
