@@ -10,7 +10,7 @@ This library can be used for any type of action that requires customization.
 * [Installation](Installation)
 * [Getting Started](Getting-Started)
 * [Settings](Settings)
-* [Bindings](Bindings)
+* [Context](Context)
 * [Actions Triggered From Events](Actions-Triggered-From-Events)
 * [Customization API](Customization-API)
 * [Built-in Actions](Built‐in-Actions)
