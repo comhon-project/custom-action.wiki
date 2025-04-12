@@ -1,7 +1,5 @@
 # Context
 
-TODO Context Scoper
-
 ## What is the Context
 
 Context is most commonly defined by the public class attributes of an instance of an action or an event.
