@@ -44,11 +44,11 @@ php artisan custom-action:generate -h
 The generated action implements `CustomActionInterface` and uses some essential traits that will permit you to easily interact with your action settings and context.
 
 ## Settings
-Settings allow actions to be customized and will be editable for users who have access to your API. (Nothing to do—the API is already ready to use!)  
+Settings allow actions to be customized and will be editable for users who have access to the [Customization API](Customization-API). (Nothing to do—the API is already ready to use!)  
 
 The only thing you need to do is define your settings schema:
-* This allows any client library that consumes your API to build generic forms to store settings.
-* This allows validating inputs from the API before storing them.
+* This allows any client library that consumes the [Customization API](Customization-API) to build generic forms to store settings.
+* This allows validating inputs from the [Customization API](Customization-API) before storing them.
 
 ## Customize your Action
 Let's start with an example to have a better insight. Let's generate an action : 
