@@ -50,6 +50,15 @@ MODEL RESOLVER, CATALOGS
 #### `GET /default-settings/{default_setting}`
 **Description**: Retrieve a specific default setting.
 
+#### `PUT /default-settings/{default_setting}`
+**Description**: Update a specific default setting.
+
+**Request Body**:
+
+| Name           | Type   | Description |
+|----------------|--------|-------------|
+|                |        |             |
+
 #### `GET /default-settings/{default_setting}/localized-settings`
 **Description**: Get a list of localized settings for a specific default setting.
 
@@ -69,6 +78,18 @@ MODEL RESOLVER, CATALOGS
 #### `GET /scoped-settings/{scoped_setting}`
 **Description**: Retrieve a specific scoped setting.
 
+#### `PUT /default-settings/{default_setting}`
+**Description**: Update a specific scoped setting.
+
+**Request Body**:
+
+| Name           | Type   | Description |
+|----------------|--------|-------------|
+|                |        |             |
+
+#### `DELETE /scoped-settings/{scoped_setting}`
+**Description**: Delete a specific scoped setting.
+
 #### `GET /scoped-settings/{scoped_setting}/localized-settings`
 **Description**: Get a list of localized settings for a specific scoped setting.
 
@@ -80,9 +101,6 @@ MODEL RESOLVER, CATALOGS
 | Name           | Type   | Description |
 |----------------|--------|-------------|
 |                |        |             |
-
-#### `DELETE /scoped-settings/{scoped_setting}`
-**Description**: Delete a specific scoped setting.
 
 ---
 
@@ -128,12 +146,6 @@ MODEL RESOLVER, CATALOGS
 ---
 
 ### 7. Event Listeners
-
-#### `GET /event-listeners`
-**Description**: Get a list of event listeners.
-
-#### `GET /event-listeners/{event_listener}`
-**Description**: Retrieve details of a specific event listener.
 
 #### `PUT /event-listeners/{event_listener}`
 **Description**: Update a specific event listener.
