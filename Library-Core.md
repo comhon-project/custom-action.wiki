@@ -54,3 +54,11 @@ $this->app->singleton(EventCatalog::class, function ($app) {
     ]);
 });
 ```
+
+## Context Scoper
+
+This library allows to trigger event actions and select settings by using scope. The right event actions or the right settings are chosen using the provided scoper `Comhon\CustomAction\Context\ContextScoper`. But if you want to build more complex scopes you can provide your own scoper by defining a singleton in your `AppServiceProvider`. Your scoper must implements `ContextScoperInterface` interface.
+
+```php
+$this->app->singleton(ContextScoperInterface::class, MyContextScoper::class);
+```
