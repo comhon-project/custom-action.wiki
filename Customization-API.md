@@ -24,7 +24,7 @@ You can publish the policies files with:
 php artisan vendor:publish --tag="custom-action-policies"
 ```
 
-You will be able to configure authorizations to access each routes of the Customization API.
+You will be able to configure authorizations to access each route of the Customization API.
 
 ## Endpoints Overview
 
