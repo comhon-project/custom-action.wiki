@@ -16,6 +16,16 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 
 Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping))
 
+## Policies
+
+You can publish the policies files with:
+
+```bash
+php artisan vendor:publish --tag="custom-action-policies"
+```
+
+You will be able to configure authorizations to access each routes of the [Customization API](Customization-API)
+
 ## Endpoints Overview
 
 ### 1. Actions
