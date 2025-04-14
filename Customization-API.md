@@ -14,7 +14,9 @@ Note: In the Customization API you will always use unique names, NOT php class n
 
 Note: For routes that use `{type}` in there path, the type is actually a unique name of an action class.
 
-Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping))
+Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping)).
+
+Note: You can configure API be setting some values in the [config file](Library-Configuration).
 
 ## Policies
 
