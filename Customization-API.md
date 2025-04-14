@@ -309,11 +309,11 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Request Body**:
 
-| Name     | Type   | Description                  |
-| -------- | ------ | ---------------------------- |
-| type     | string | the type of the event action |
-| name     | string | the name of the event action |
-| settings | object | settings by key-value        |
+| Name     | Type   | Description                                            |
+| -------- | ------ | ------------------------------------------------------ |
+| type     | string | the type of the event action                           |
+| name     | string | the name of the event action                           |
+| settings | object | settings by key-value (used to create default setting) |
 
 ---
 
