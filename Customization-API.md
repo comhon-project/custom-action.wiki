@@ -26,6 +26,8 @@ php artisan vendor:publish --tag="custom-action-policies"
 
 You will be able to configure authorizations to access each route of the Customization API.
 
+Note: You will have to set the `use_policies` to `true` in the [config file](Library-Configuration).
+
 ## Endpoints Overview
 
 ### 1. Actions
