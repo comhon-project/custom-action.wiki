@@ -250,18 +250,26 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Description**: Get a list of listeners for a specific event.
 
+**Response Body**:
+
+| Name     | Type    | Description                                                                     |
+| -------- | ------- | ------------------------------------------------------------------------------- |
+| \*       | array   |                                                                                 |
+| \*.id    | integer | the event listener identifier                                                   |
+| \*.event | string  | the event that trigger event listener                                           |
+| \*.name  | string  | the name of the event listener                                                  |
+| \*.scope | object  | scope by path-value (path being the path to a context value using dot notation) |
+
 #### `POST /events/{event}/listeners`
 
 **Description**: Store a new listener for a specific event.
 
 **Request Body**:
 
-| Name  | Type    | Description                                                                     |
-| ----- | ------- | ------------------------------------------------------------------------------- |
-| id    | integer | the event listener identifier                                                   |
-| event | string  | the event that trigger event listener                                           |
-| name  | string  | the name of the event listener                                                  |
-| scope | object  | scope by path-value (path being the path to a context value using dot notation) |
+| Name  | Type   | Description                                                                     |
+| ----- | ------ | ------------------------------------------------------------------------------- |
+| name  | string | the name of the event listener                                                  |
+| scope | object | scope by path-value (path being the path to a context value using dot notation) |
 
 ---
 
