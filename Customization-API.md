@@ -10,9 +10,11 @@ before any usage of the Customization API, you must configure :
 -   A Catalog that list usable manual actions if you use manual actions (see [Manual Actions Catalog](Library-Core#manual-actions-catalog))
 -   A Catalog that list usable events if you use event actions (see [Events Catalog](Library-Core#events-catalog))
 
-In the Customization API you will always use unique names, NOT php class names.
+Note: In the Customization API you will always use unique names, NOT php class names.
 
 Note: For routes that use `{type}` in there path, the type is actually a unique name of an action class.
+
+Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping))
 
 ## Endpoints Overview
 
@@ -24,8 +26,8 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 
 **Query Parameters**:
 
-| Name          | Type   | Description                                                                                                                        |
-| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Type   | Description                                                                                                                  |
+| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | event_context | string | a unique name of an event (when an action is triggered by an event, some of its settings may be defined based on this event) |
 
 **Response Body**:
@@ -50,6 +52,15 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 
 **Description**: Get details for a specific manual action type (including default settings).
 
+**Response Body**:
+
+| Name                     | Type              | Description                       |
+| ------------------------ | ----------------- | --------------------------------- |
+| type                     | string            | action type (unique name)         |
+| default_setting          | object (nullable) | the default setting of the action |
+| default_setting.id       | integer           | the default setting identifier    |
+| default_setting.settings | object            | settings by key-value             |
+
 #### `GET /manual-actions/{type}/scoped-settings`
 
 **Description**: Get a list of scoped settings for a specific manual action type.
@@ -60,87 +71,129 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
 
 #### `POST /manual-actions/{type}/scoped-settings`
 
 **Description**: Store scoped settings for a specific manual action type.
 
+**Response Body**:
+
+| Name    | Type    | Description                    |
+| ------- | ------- | ------------------------------ |
+| \*      | array   |                                |
+| \*.id   | integer | the scoped setting identifier  |
+| \*.name | string  | the name of the scoped setting |
+
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                                                               |
+| -------- | ------ | ------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
+| settings | object | settings by key-value                                                     |
 
 ---
 
 ### 3. Default Settings
 
-#### `GET /default-settings/{default_setting}`
+#### `GET /default-settings/{id}`
 
 **Description**: Retrieve a specific default setting.
 
-#### `PUT /default-settings/{default_setting}`
+**Response Body**:
+
+| Name     | Type    | Description                    |
+| -------- | ------- | ------------------------------ |
+| id       | integer | the default setting identifier |
+| settings | object  | settings by key-value          |
+
+#### `PUT /default-settings/{id}`
 
 **Description**: Update a specific default setting.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
 
-#### `GET /default-settings/{default_setting}/localized-settings`
+#### `GET /default-settings/{id}/localized-settings`
 
 **Description**: Get a list of localized settings for a specific default setting.
 
-#### `POST /default-settings/{default_setting}/localized-settings`
+**Response Body**:
+
+| Name      | Type    | Description                      |
+| --------- | ------- | -------------------------------- |
+| \*        | array   |                                  |
+| \*.id     | integer | the localized setting identifier |
+| \*.locale | string  | the localized setting locale     |
+
+#### `POST /default-settings/{id}/localized-settings`
 
 **Description**: Store localized settings for a specific default setting.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
 
 ---
 
 ### 4. Scoped Settings
 
-#### `GET /scoped-settings/{scoped_setting}`
+#### `GET /scoped-settings/{id}`
 
 **Description**: Retrieve a specific scoped setting.
 
-#### `PUT /default-settings/{default_setting}`
+**Response Body**:
+
+| Name     | Type   | Description                                                               |
+| -------- | ------ | ------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
+| settings | object | settings by key-value                                                     |
+
+#### `PUT /scoped-settings/{id}`
 
 **Description**: Update a specific scoped setting.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                                                               |
+| -------- | ------ | ------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
+| settings | object | settings by key-value                                                     |
 
-#### `DELETE /scoped-settings/{scoped_setting}`
+#### `DELETE /scoped-settings/{id}`
 
 **Description**: Delete a specific scoped setting.
 
-#### `GET /scoped-settings/{scoped_setting}/localized-settings`
+#### `GET /scoped-settings/{id}/localized-settings`
 
 **Description**: Get a list of localized settings for a specific scoped setting.
 
-#### `POST /scoped-settings/{scoped_setting}/localized-settings`
+**Response Body**:
+
+| Name      | Type    | Description                      |
+| --------- | ------- | -------------------------------- |
+| \*        | array   |                                  |
+| \*.id     | integer | the localized setting identifier |
+| \*.locale | string  | the localized setting locale     |
+
+#### `POST /scoped-settings/{id}/localized-settings`
 
 **Description**: Store localized settings for a specific scoped setting.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
 
 ---
 
@@ -149,6 +202,14 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 #### `GET /localized-settings/{localized_setting}`
 
 **Description**: Retrieve a specific localized setting.
+
+**Response Body**:
+
+| Name     | Type    | Description                      |
+| -------- | ------- | -------------------------------- |
+| id       | integer | the localized setting identifier |
+| locale   | string  | the localized setting locale     |
+| settings | object  | settings by key-value            |
 
 #### `PUT /localized-settings/{localized_setting}`
 
