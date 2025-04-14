@@ -16,7 +16,7 @@ Note: For routes that use `{type}` in there path, the type is actually a unique 
 
 Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping)).
 
-Note: You can configure API be setting some values in the [config file](Library-Configuration).
+Note: You can configure API by updating some values in the [config file](Library-Configuration).
 
 ## Policies
 
