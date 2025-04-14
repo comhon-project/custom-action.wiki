@@ -16,3 +16,9 @@ You can publish the config file with:
 ```bash
 php artisan vendor:publish --tag="custom-action-config"
 ```
+
+You can publish the policies files with:
+
+```bash
+php artisan vendor:publish --tag="custom-action-policies"
+```
