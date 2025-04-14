@@ -89,10 +89,10 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Request Body**:
 
-| Name     | Type   | Description                                                               |
-| -------- | ------ | ------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
-| settings | object | settings by key-value                                                     |
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
 
 ---
 
@@ -152,10 +152,10 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Response Body**:
 
-| Name     | Type   | Description                                                               |
-| -------- | ------ | ------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
-| settings | object | settings by key-value                                                     |
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
 
 #### `PUT /scoped-settings/{id}`
 
@@ -163,10 +163,10 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Request Body**:
 
-| Name     | Type   | Description                                                               |
-| -------- | ------ | ------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path begin the path to a setting using dot notation) |
-| settings | object | settings by key-value                                                     |
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
 
 #### `DELETE /scoped-settings/{id}`
 
@@ -199,7 +199,7 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 ### 5. Localized Settings
 
-#### `GET /localized-settings/{localized_setting}`
+#### `GET /localized-settings/{id}`
 
 **Description**: Retrieve a specific localized setting.
 
@@ -211,17 +211,18 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 | locale   | string  | the localized setting locale     |
 | settings | object  | settings by key-value            |
 
-#### `PUT /localized-settings/{localized_setting}`
+#### `PUT /localized-settings/{id}`
 
 **Description**: Update a specific localized setting.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
 
-#### `DELETE /localized-settings/{localized_setting}`
+#### `DELETE /localized-settings/{id}`
 
 **Description**: Delete a specific localized setting.
 
@@ -237,6 +238,14 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Description**: Retrieve the schema for a specific event.
 
+**Response Body**:
+
+| Name                 | Type   | Description                                      |
+| -------------------- | ------ | ------------------------------------------------ |
+| context_schema       | object | schema that describe all context values          |
+| translatable_context | array  | list of all context values that are translatable |
+| allowed_actions      | array  | all actions that can be triggered by the event   |
+
 #### `GET /events/{event}/listeners`
 
 **Description**: Get a list of listeners for a specific event.
@@ -247,84 +256,119 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name  | Type    | Description                                                                     |
+| ----- | ------- | ------------------------------------------------------------------------------- |
+| id    | integer | the event listener identifier                                                   |
+| event | string  | the event that trigger event listener                                           |
+| name  | string  | the name of the event listener                                                  |
+| scope | object  | scope by path-value (path being the path to a context value using dot notation) |
 
 ---
 
 ### 7. Event Listeners
 
-#### `PUT /event-listeners/{event_listener}`
+#### `PUT /event-listeners/{id}`
 
 **Description**: Update a specific event listener.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name  | Type   | Description                                                                     |
+| ----- | ------ | ------------------------------------------------------------------------------- |
+| scope | object | scope by path-value (path being the path to a context value using dot notation) |
+| name  | string | the name of the event listener                                                  |
 
-#### `DELETE /event-listeners/{event_listener}`
+#### `DELETE /event-listeners/{id}`
 
 **Description**: Delete a specific event listener.
 
-#### `GET /event-listeners/{event_listener}/actions`
+#### `GET /event-listeners/{id}/actions`
 
 **Description**: Get a list of actions associated with a specific event listener.
 
-#### `POST /event-listeners/{event_listener}/actions`
+**Response Body**:
+
+| Name    | Type    | Description                  |
+| ------- | ------- | ---------------------------- |
+| \*      | array   |                              |
+| \*.id   | integer | the event action identifier  |
+| \*.type | string  | the type of the event action |
+| \*.name | string  | the name of the event action |
+
+#### `POST /event-listeners/{id}/actions`
 
 **Description**: Store a new action for a specific event listener.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| type     | string | the type of the event action |
+| name     | string | the name of the event action |
+| settings | object | settings by key-value        |
 
 ---
 
 ### 8. Event Actions
 
-#### `GET /event-actions/{event_action}`
+#### `GET /event-actions/{id}`
 
 **Description**: Retrieve details of a specific event action (including default settings).
 
-#### `PUT /event-actions/{event_action}`
+**Response Body**:
+
+| Name                     | Type    | Description                       |
+| ------------------------ | ------- | --------------------------------- |
+| id                       | integer | the event action identifier       |
+| type                     | string  | the type of the event action      |
+| name                     | string  | the name of the event action      |
+| default_setting          | object  | the default setting of the action |
+| default_setting.id       | integer | the default setting identifier    |
+| default_setting.settings | object  | settings by key-value             |
+
+#### `PUT /event-actions/{id}`
 
 **Description**: Update a specific event action.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name | Type   | Description                  |
+| ---- | ------ | ---------------------------- |
+| name | string | the name of the event action |
 
-#### `DELETE /event-actions/{event_action}`
+#### `DELETE /event-actions/{id}`
 
 **Description**: Delete a specific event action.
 
-#### `GET /event-actions/{event_action}/scoped-settings`
+#### `GET /event-actions/{id}/scoped-settings`
 
 **Description**: Get a list of scoped settings for a specific event action.
 
-#### `POST /event-actions/{event_action}/default-settings`
+**Response Body**:
+
+| Name    | Type    | Description                    |
+| ------- | ------- | ------------------------------ |
+| \*      | array   |                                |
+| \*.id   | integer | the scoped setting identifier  |
+| \*.name | string  | the name of the scoped setting |
+
+#### `POST /event-actions/{id}/default-settings`
 
 **Description**: Store default settings for a specific event action.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
 
-#### `POST /event-actions/{event_action}/scoped-settings`
+#### `POST /event-actions/{id}/scoped-settings`
 
 **Description**: Store scoped settings for a specific event action.
 
 **Request Body**:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-|      |      |             |
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
