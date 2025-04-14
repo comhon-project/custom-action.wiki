@@ -65,6 +65,14 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 **Description**: Get a list of scoped settings for a specific manual action type.
 
+**Response Body**:
+
+| Name    | Type    | Description                    |
+| ------- | ------- | ------------------------------ |
+| \*      | array   |                                |
+| \*.id   | integer | the scoped setting identifier  |
+| \*.name | string  | the name of the scoped setting |
+
 #### `POST /manual-actions/{type}/default-settings`
 
 **Description**: Store default settings for a specific manual action type.
@@ -78,14 +86,6 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 #### `POST /manual-actions/{type}/scoped-settings`
 
 **Description**: Store scoped settings for a specific manual action type.
-
-**Response Body**:
-
-| Name    | Type    | Description                    |
-| ------- | ------- | ------------------------------ |
-| \*      | array   |                                |
-| \*.id   | integer | the scoped setting identifier  |
-| \*.name | string  | the name of the scoped setting |
 
 **Request Body**:
 
