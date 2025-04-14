@@ -2,123 +2,166 @@
 
 This library provide a ready to use API to configure actions and there settings.
 
-MODEL RESOLVER, CATALOGS
+## Prerequisite
 
+before any usage of the Customization API, you must configure :
+
+-   A model resolver (see [Model Resolver](Library-Core#model-resolver))
+-   A Catalog that list usable manual actions if you use manual actions (see [Manual Actions Catalog](Library-Core#manual-actions-catalog))
+-   A Catalog that list usable events if you use event actions (see [Events Catalog](Library-Core#events-catalog))
+
+In the Customization API you will always use unique names, NOT php class names.
+
+Note: For routes that use `{type}` in there path, the type is actually a unique name of an action class.
 
 ## Endpoints Overview
 
 ### 1. Actions
 
 #### `GET /actions/{type}/schema`
+
 **Description**: Retrieve the schema for a specific action type.
-  
+
+**Query Parameters**:
+
+| Name          | Type   | Description                                                                                                                        |
+| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| event_context | string | a unique name of an event (when an action is triggered by an event, some of its settings may be defined based on this event) |
+
+**Response Body**:
+
+| Name                                    | Type   | Description                                                                          |
+| --------------------------------------- | ------ | ------------------------------------------------------------------------------------ |
+| settings_schema                         | object | schema that describe all customizable settings                                       |
+| localized_settings_schema               | object | schema that describe all customizable settings that are related to a specific locale |
+| context_schema                          | object | schema that describe all context values                                              |
+| translatable_context                    | array  | list of all context values that are translatable                                     |
+| context_keys_ignored_for_scoped_setting | array  | context keys that can't be used to resolve scoped settings                           |
+
 ---
 
 ### 2. Manual Actions
 
 #### `GET /manual-actions`
+
 **Description**: Get the list of allowed manual action types.
-  
+
 #### `GET /manual-actions/{type}`
+
 **Description**: Get details for a specific manual action type (including default settings).
 
 #### `GET /manual-actions/{type}/scoped-settings`
+
 **Description**: Get a list of scoped settings for a specific manual action type.
 
 #### `POST /manual-actions/{type}/default-settings`
+
 **Description**: Store default settings for a specific manual action type.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `POST /manual-actions/{type}/scoped-settings`
+
 **Description**: Store scoped settings for a specific manual action type.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 ---
 
 ### 3. Default Settings
 
 #### `GET /default-settings/{default_setting}`
+
 **Description**: Retrieve a specific default setting.
 
 #### `PUT /default-settings/{default_setting}`
+
 **Description**: Update a specific default setting.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `GET /default-settings/{default_setting}/localized-settings`
+
 **Description**: Get a list of localized settings for a specific default setting.
 
 #### `POST /default-settings/{default_setting}/localized-settings`
+
 **Description**: Store localized settings for a specific default setting.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 ---
 
 ### 4. Scoped Settings
 
 #### `GET /scoped-settings/{scoped_setting}`
+
 **Description**: Retrieve a specific scoped setting.
 
 #### `PUT /default-settings/{default_setting}`
+
 **Description**: Update a specific scoped setting.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `DELETE /scoped-settings/{scoped_setting}`
+
 **Description**: Delete a specific scoped setting.
 
 #### `GET /scoped-settings/{scoped_setting}/localized-settings`
+
 **Description**: Get a list of localized settings for a specific scoped setting.
 
 #### `POST /scoped-settings/{scoped_setting}/localized-settings`
+
 **Description**: Store localized settings for a specific scoped setting.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 ---
 
 ### 5. Localized Settings
 
 #### `GET /localized-settings/{localized_setting}`
+
 **Description**: Retrieve a specific localized setting.
 
 #### `PUT /localized-settings/{localized_setting}`
+
 **Description**: Update a specific localized setting.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `DELETE /localized-settings/{localized_setting}`
+
 **Description**: Delete a specific localized setting.
 
 ---
@@ -126,87 +169,101 @@ MODEL RESOLVER, CATALOGS
 ### 6. Events
 
 #### `GET /events`
+
 **Description**: Get the list of allowed events.
 
 #### `GET /events/{event}/schema`
+
 **Description**: Retrieve the schema for a specific event.
 
 #### `GET /events/{event}/listeners`
+
 **Description**: Get a list of listeners for a specific event.
 
 #### `POST /events/{event}/listeners`
+
 **Description**: Store a new listener for a specific event.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 ---
 
 ### 7. Event Listeners
 
 #### `PUT /event-listeners/{event_listener}`
+
 **Description**: Update a specific event listener.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `DELETE /event-listeners/{event_listener}`
+
 **Description**: Delete a specific event listener.
 
 #### `GET /event-listeners/{event_listener}/actions`
+
 **Description**: Get a list of actions associated with a specific event listener.
 
 #### `POST /event-listeners/{event_listener}/actions`
+
 **Description**: Store a new action for a specific event listener.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 ---
 
 ### 8. Event Actions
 
 #### `GET /event-actions/{event_action}`
+
 **Description**: Retrieve details of a specific event action (including default settings).
 
 #### `PUT /event-actions/{event_action}`
+
 **Description**: Update a specific event action.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `DELETE /event-actions/{event_action}`
+
 **Description**: Delete a specific event action.
 
 #### `GET /event-actions/{event_action}/scoped-settings`
+
 **Description**: Get a list of scoped settings for a specific event action.
 
 #### `POST /event-actions/{event_action}/default-settings`
+
 **Description**: Store default settings for a specific event action.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
 
 #### `POST /event-actions/{event_action}/scoped-settings`
+
 **Description**: Store scoped settings for a specific event action.
 
 **Request Body**:
 
-| Name           | Type   | Description |
-|----------------|--------|-------------|
-|                |        |             |
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+|      |      |             |
