@@ -2,7 +2,7 @@
 
 ## Model Resolver
 
-Callable action class and events must be interfaced with the database and the Customization API, so we need to perform a mapping to avoid disclosing the PHP class to API consumers. The Model Resolver is made for that.
+Callable action classes and event classes must be interfaced with the database and the Customization API, so we need to perform a mapping to avoid disclosing the PHP class to Customization API consumers. The Model Resolver is made for that, it associate a **unique name** to a **class name** and allow to retrieve one from the other.
 
 You should define the map within your `AppServiceProvider` in the `boot` function.
 
