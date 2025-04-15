@@ -18,7 +18,15 @@ Note: Response body will be wrapped or not in a `data` key according your applic
 
 Note: You can configure API by updating some values in the [config file](Library-Configuration).
 
-## Policies
+## Authorization
+
+There are two ways to manage Customization API access authorizations.
+
+### Middleware
+
+You can configure [middlewares](https://laravel.com/docs/master/middleware) that will run before accessing the API. To do so, you just have to update the [Configuration file](Library-Configuration).
+
+### Policies
 
 You can publish the policies files with:
 
