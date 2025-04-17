@@ -86,7 +86,7 @@ class NotifyAdmin implements CustomActionInterface, CallableFromEventInterface
 
 The generated class provides helpful traits to interact with [context](Context) and [settings](Settings).
 
-## Event Listeners and Event Actions
+## How to Trigger Event Actions
 
 ### Event Listeners
 
@@ -116,6 +116,8 @@ $action->type = 'notify-admin';
 $action->eventListener()->associate($eventListener);
 $action->save();
 ```
+
+You can associate as many event actions as you want to an event listener. You can also associate the same event action multiple times — for example, if you have a very generic action like `send-automatic-email` that is fully customizable.
 
 ### Scoped Event Listeners
 
