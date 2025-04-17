@@ -137,6 +137,11 @@ $eventListener->save();
 
 The event listener will trigger its actions only if the `UserRegistered` event has a VIP user in its context.
 
-Note: When using default [ContextScoper](Library-Core#context-scoper), each key of your scope must be a path to a property (using dot notation).
+When using default [ContextScoper](Library-Core#context-scoper), each key of your scope must be a path to a property (using dot notation).
+
+```
+is_vip ✅
+company.office.address ✅
+```
 
 A possible use case could be to have one event listener that triggers actions for all users, and another event listener that triggers some additional actions only for VIP users.
