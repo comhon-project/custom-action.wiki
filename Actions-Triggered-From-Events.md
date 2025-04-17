@@ -35,13 +35,13 @@ To define an action that can be triggered by an event, the action must implement
 
 ### Generation Action
 
-To quickly generate event action, you may use the `custom-action:generate` Artisan commands:
+To quickly generate event action, you should use the `custom-action:generate` Artisan commands:
 
 ```bash
 php artisan custom-action:generate NotifyAdmin --callable=from-event
 ```
 
-It will generate the follwing class : 
+It will generate the following class : 
 
 ```php
 namespace App\Actions\CustomActions;
@@ -84,4 +84,8 @@ class NotifyAdmin implements CustomActionInterface, CallableFromEventInterface
 }
 ```
 
+The generated class provides helpful traits to interact with [context](Context) and [settings](Settings).
+
 ### Expose Context
+
+To expose the [context](Context) of the action through the Customization API, the action must implement the interface `ExposeContextInterface`.
