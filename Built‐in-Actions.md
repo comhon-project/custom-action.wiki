@@ -9,3 +9,7 @@ Actually, `AbstractSendEmail` is not directly usable (since it’s abstract), bu
 -   localized settings selection (according recipient preferred locale)
 -   variable substitution according context in the subject and in the body (using [twig](https://twig.symfony.com/) by default)
 -   and the actual email sending.
+
+## SendAutomaticEmail
+
+`SendAutomaticEmail` is a very generic action that should be triggered from events to send email. it is fully customizable through the Customization API.
