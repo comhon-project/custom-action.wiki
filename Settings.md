@@ -118,7 +118,7 @@ The returned array MUST follow Laravel's [validation](https://laravel.com/docs/m
 
 Note: If you want to share the Settings schema through the API, you should not use callback validations, as they cannot be transmitted through the JSON format.
 
-Note: The $eventClassContext parameter is designed for actions that can be triggered from events. It allows you to define different settings depending on which event triggered the action.
+Note: The `$eventClassContext` parameter is designed for actions that can be triggered from events. It allows you to define different settings depending on which event triggered the action.
 
 ## Retrieve settings when handling action
 
