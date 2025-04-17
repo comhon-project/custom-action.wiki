@@ -50,7 +50,7 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 | Name          | Type   | Description                                                                                                                  |
 | ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| event_context | string | a unique name of an event (when an action is triggered by an event, some of its settings may be defined based on this event) |
+| event_context | string | a unique name of an event. actually when an action is triggered by an event, some of its settings may be defined based on this event (should be sent only for event action) |
 
 **Response Body**:
 
