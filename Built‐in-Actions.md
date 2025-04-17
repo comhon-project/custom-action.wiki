@@ -1,1 +1,11 @@
 # Built-in Actions
+
+The custom action library come with some built-in actions.
+
+## AbstractSendEmail
+
+Actually, `AbstractSendEmail` is not directly usable (since it’s abstract), but it serves as a useful skeleton for building actions that send emails. You just need to implement functions to define the sender, recipients, subject, body, and attachments. You don’t need to implement the rest : 
+-   settings selection (default setting or scoped setting)
+-   localized settings selection (according recipient preferred locale)
+-   variable substitution according context in the subject and in the body (using [twig](https://twig.symfony.com/) by default)
+-   and the actual email sending.
