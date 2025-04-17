@@ -178,4 +178,4 @@ But wait! Actually, there are two more steps to complete before making your acti
   * See [Model Resolver](Library-Core#model-resolver) to learn how to register an action and why we need this.
 * The settings values must be stored in the database.
   * See [Settings](Settings) to learn more about what settings are and how they work.  
-  * See [Customization API](Customization-API) to learn how to configure settings through the API.  
+  * See [Customization API](Customization-API) to learn how to configure settings and more through the API.  
