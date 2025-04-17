@@ -56,7 +56,7 @@ $scopedSetting->action()->associate($action);
 $scopedSetting->save();
 ```
 
-Each key of your scope must be a path to a property (using dot notation).
+When using default [ContextScoper](Library-Core#context-scoper), each key of your scope must be a path to a property (using dot notation).
 ```
 is_vip ✅
 company.office.address ✅
