@@ -141,7 +141,7 @@ Now you can use your setting to set the sender :
     }
 ```
 
-You may want the email subject and body to be customizable, and you want it to be translatable. To do so, Just add needed settings in the `getLocalizedSettingsSchema` function.
+You may want the email subject and body to be customizable, and you want it to be localized. To do so, Just add needed settings in the `getLocalizedSettingsSchema` function.
 ```php
     public static function getLocalizedSettingsSchema(?string $eventClassContext = null): array
     {
