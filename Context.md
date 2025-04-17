@@ -99,7 +99,7 @@ Within the action, if you call `$this->getSetting()` and if the user is a VIP fo
 
 ### Determine which event listener to execute (for event actions)
 
-As we have seen here (TODO), you can define event listeners that are executed according to the context.
+You can define [event listeners](Actions-Triggered-From-Events#how-to-trigger-event-actions) that are executed according to the context.
 
 For example, inside an event, if you define a context value like
 ```php
