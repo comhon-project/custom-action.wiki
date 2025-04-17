@@ -10,8 +10,8 @@ You should define the map within your `AppServiceProvider` in the `boot` functio
 use Comhon\ModelResolverContract\ModelResolverInterface;
 
 app(ModelResolverInterface::class)->register([
-    'user' => User::class,
-    'company' => Company::class,
+    'send-welcome-mail' => SendWelcomeMail::class,
+    'user-registered' => UserRegistered::class,
 ]);
 ```
 
