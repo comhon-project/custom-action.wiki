@@ -10,6 +10,12 @@ Actually, `AbstractSendEmail` is not directly usable (since it’s abstract), bu
 -   variable substitution according context in the subject and in the body (using [twig](https://twig.symfony.com/) by default)
 -   and the actual email sending.
 
+When extending `AbstractSendEmail`, to expose the context, instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
+
 ## SendAutomaticEmail
 
 `SendAutomaticEmail` is a very generic action that should be triggered from events to send email. it is fully customizable through the Customization API.
+
+## QueueAutomaticEmail
+
+`QueueAutomaticEmail` is the same action `SendAutomaticEmail` except that the action is dispatched using [queues](https://laravel.com/docs/master/queues).
