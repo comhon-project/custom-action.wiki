@@ -18,4 +18,4 @@ When extending `AbstractSendEmail`, to expose the [context](Context), instead of
 
 ## QueueAutomaticEmail
 
-`QueueAutomaticEmail` is the same action `SendAutomaticEmail` except that the action is dispatched using [queues](https://laravel.com/docs/master/queues).
+`QueueAutomaticEmail` is the same action as `SendAutomaticEmail` except that the action is dispatched via [queues](https://laravel.com/docs/master/queues).
