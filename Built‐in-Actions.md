@@ -10,7 +10,7 @@ Actually, `AbstractSendEmail` is not directly usable (since it’s abstract), bu
 -   variable substitution according context in the subject and in the body (using [twig](https://twig.symfony.com/) by default)
 -   and the actual email sending.
 
-When extending `AbstractSendEmail`, to expose the context, instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
+When extending `AbstractSendEmail`, to expose the [context](Context), instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
 
 ## SendAutomaticEmail
 
