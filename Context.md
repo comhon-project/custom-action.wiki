@@ -127,7 +127,7 @@ During an action handling, you may need to interact with context. To retrieve al
 
 When You call this method:  
 * Translations may be automatically injected into the returned array (see the Translatable Context chapter).  
-* Context may be validated to prevent the use of invalid data or leakage of sensitive information.  
+* Context may be validated to prevent the use of invalid data or leakage of sensitive information (note that if the context is made of objects (typically eloquent models) values that are not part of validation still present after validation).  
 
 ```php
 // in your action
