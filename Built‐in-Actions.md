@@ -32,9 +32,19 @@ SendUserRegisteredEmail::dispatch($user, $from, $subject, $body);
 
 Preview generation and settings overriding allow you to fine-tune each email before sending.
 
+Note: If you use your own [Model Resolver](Library-Core#model-resolver), make sure following classes are registered : 
+
+-   `stored-file` => `StoredFileInterface::class`
+-   `mailable-entity` => `MailableEntityInterface::class`
+
 ## SendAutomaticEmail
 
 `SendAutomaticEmail` is a very generic action that should be triggered from events to send email. It is fully customizable through the Customization API.
+
+Note: If you use your own [Model Resolver](Library-Core#model-resolver), make sure following classes are registered : 
+
+-   `stored-file` => `StoredFileInterface::class`
+-   `mailable-entity` => `MailableEntityInterface::class`
 
 ## QueueAutomaticEmail
 
