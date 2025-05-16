@@ -10,9 +10,12 @@ Actually, `AbstractSendEmail` is not directly usable (since it’s abstract), bu
 -   variable substitution according context in the subject and in the body (using [twig](https://twig.symfony.com/) by default)
 -   and the actual email sending.
 
-When extending `AbstractSendEmail`, to expose the [context](Context), instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
+**Note:** When extending `AbstractSendEmail`, to expose the [context](Context), instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
+
+**Note:** This action is [simulatable](Action-Simulation). It implement the `SimulatableInterface` and implements the `simulate` method. Thus, all actions that extend this class benefit from its simulation mechanism. You just need to implement context faking in order to execute a simulation. The simulation doesn't send an email but returns a JSON response through the API, containing the email subject and body with variable substitution applied. This allows the API consumer to preview the email content before saving changes.
 
 ## AbstractSendManualEmail
+(extends AbstractSendEmail)
 
 Actually, `AbstractSendManualEmail` is not directly usable (since it’s abstract), but it serves as a useful skeleton for building very generic manual actions that send emails. When extending from this class, you just need to define the [context](Context). You don’t need to implement the rest. It is fully customizable through the Customization API. To expose the [context](Context), instead of implementing `getContextSchema`, You must implements `getCommonContextSchema`.
 
@@ -38,6 +41,7 @@ Note: If you use your own [Model Resolver](Library-Core#model-resolver), make su
 -   `mailable-entity` => `MailableEntityInterface::class`
 
 ## SendAutomaticEmail
+(extends AbstractSendEmail)
 
 `SendAutomaticEmail` is a very generic action that should be triggered from events to send email. It is fully customizable through the Customization API.
 
@@ -47,5 +51,6 @@ Note: If you use your own [Model Resolver](Library-Core#model-resolver), make su
 -   `mailable-entity` => `MailableEntityInterface::class`
 
 ## QueueAutomaticEmail
+(extends AbstractSendEmail)
 
 `QueueAutomaticEmail` is the same action as `SendAutomaticEmail` except that the action is dispatched via [queues](https://laravel.com/docs/master/queues).
