@@ -6,9 +6,9 @@ This library provide a ready to use API to configure actions and there settings.
 
 before any usage of the Customization API, you must configure :
 
--   A model resolver (see [Model Resolver](Library-Core#model-resolver))
--   A Catalog that list usable manual actions if you use manual actions (see [Manual Actions Catalog](Library-Core#manual-actions-catalog))
--   A Catalog that list usable events if you use event actions (see [Events Catalog](Library-Core#events-catalog))
+- A model resolver (see [Model Resolver](Library-Core#model-resolver))
+- A Catalog that list usable manual actions if you use manual actions (see [Manual Actions Catalog](Library-Core#manual-actions-catalog))
+- A Catalog that list usable events if you use event actions (see [Events Catalog](Library-Core#events-catalog))
 
 Note: In the Customization API you will always use unique names, NOT php class names.
 
@@ -48,19 +48,20 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 **Query Parameters**:
 
-| Name          | Type   | Description                                                                                                                  |
-| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Type   | Description                                                                                                                                                                 |
+| ------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | event_context | string | a unique name of an event. actually when an action is triggered by an event, some of its settings may be defined based on this event (should be sent only for event action) |
 
 **Response Body**:
 
-| Name                                    | Type   | Description                                                                          |
-| --------------------------------------- | ------ | ------------------------------------------------------------------------------------ |
-| settings_schema                         | object | schema that describe all customizable settings                                       |
-| localized_settings_schema               | object | schema that describe all customizable settings that are related to a specific locale |
-| context_schema                          | object | schema that describe all context values                                              |
-| translatable_context                    | array  | list of all context values that are translatable                                     |
-| context_keys_ignored_for_scoped_setting | array  | context keys that can't be used to resolve scoped settings                           |
+| Name                                    | Type    | Description                                                                          |
+| --------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| settings_schema                         | object  | schema that describe all customizable settings                                       |
+| localized_settings_schema               | object  | schema that describe all customizable settings that are related to a specific locale |
+| context_schema                          | object  | schema that describe all context values                                              |
+| translatable_context                    | array   | list of all context values that are translatable                                     |
+| context_keys_ignored_for_scoped_setting | array   | context keys that can't be used to resolve scoped settings                           |
+| simulatable                             | boolean | determine whether the action can be simulated                                        |
 
 ---
 
@@ -115,6 +116,20 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 | -------- | ------ | ------------------------------------------------------------------------------- |
 | scope    | object | scope by path-value (path being the path to a context value using dot notation) |
 | settings | object | settings by key-value                                                           |
+
+#### `POST /manual-actions/{type}/simulate`
+
+**Description**: Simulate an action handling. Typically, it allows you to verify that the settings are properly defined.
+
+**Request Body**:
+
+| Name               | Type   | Required | Description                                |
+| ------------------ | ------ | -------- | ------------------------------------------ |
+| settings           | object | false    | settings by key-value                      |
+| localized_settings | object | false    | localized_settings by key-value            |
+| locale             | string | false    | the locale of the given localized_settings |
+
+if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
 
 ---
 
@@ -262,11 +277,12 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 **Response Body**:
 
-| Name                 | Type   | Description                                      |
-| -------------------- | ------ | ------------------------------------------------ |
-| context_schema       | object | schema that describe all context values          |
-| translatable_context | array  | list of all context values that are translatable |
-| allowed_actions      | array  | all actions that can be triggered by the event   |
+| Name                 | Type    | Description                                      |
+| -------------------- | ------- | ------------------------------------------------ |
+| context_schema       | object  | schema that describe all context values          |
+| translatable_context | array   | list of all context values that are translatable |
+| allowed_actions      | array   | all actions that can be triggered by the event   |
+| fakable              | boolean | determine whether the event can be faked         |
 
 #### `GET /events/{event}/listeners`
 
@@ -331,11 +347,11 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 **Request Body**:
 
-| Name     | Type   | Description                                            |
-| -------- | ------ | ------------------------------------------------------ |
-| type     | string | the type of the event action                           |
-| name     | string | the name of the event action                           |
-| settings | object | settings by key-value (used to create default setting) |
+| Name     | Type   | Required | Description                                            |
+| -------- | ------ | -------- | ------------------------------------------------------ |
+| type     | string | true     | the type of the event action                           |
+| name     | string | true     | the name of the event action                           |
+| settings | object | false    | settings by key-value (used to create default setting) |
 
 ---
 
@@ -402,3 +418,17 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 | -------- | ------ | ------------------------------------------------------------------------------- |
 | scope    | object | scope by path-value (path being the path to a context value using dot notation) |
 | settings | object | settings by key-value                                                           |
+
+#### `POST /event-actions/{id}/simulate`
+
+**Description**: Simulate an action handling. Typically, it allows you to verify that the settings are properly defined.
+
+**Request Body**:
+
+| Name               | Type   | Required | Description                                |
+| ------------------ | ------ | -------- | ------------------------------------------ |
+| settings           | object | false    | settings by key-value                      |
+| localized_settings | object | false    | localized_settings by key-value            |
+| locale             | string | false    | the locale of the given localized_settings |
+
+if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
