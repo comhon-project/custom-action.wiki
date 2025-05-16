@@ -1,6 +1,6 @@
 # Action Simulation
 
-When defining settings, it can be difficult to ensure they are configured correctly. While the settings may be valid, the resulting behavior might differ from what is expected. A preview of the outcome is often desirable before the action is executed for real. To achieve this, the action can be simulated and its result observed.
+When defining [settings](Settings), it can be difficult to ensure they are configured correctly. While the settings may be valid, the resulting behavior might differ from what is expected. A preview of the outcome is often desirable before the action is executed for real. To achieve this, the action can be simulated and its result observed.
 
 ## Prerequisite
 
@@ -13,7 +13,7 @@ Actions that implement `CustomActionInterface` and events that implement `Custom
 -   for manual action you will have to fake the action
 -   for event action you will have to fake the event
 
-By "faking" the context, we mean instantiating an action or event by injecting fake data into the object as its context. To do so, the class must implements the interface `FakableInterface` and you will have to implements the static method `fake`.
+By "faking" the context, we mean instantiating an action or event by injecting fake data into the object as its [context](Context). To do so, the class must implements the interface `FakableInterface` and you will have to implements the static method `fake`.
 
 ```php
     public function __construct(public MyContextObjet $myContextObjet){}
