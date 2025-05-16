@@ -54,3 +54,5 @@ The customization API allows the consumer to simulate an action, they just have 
 -   [POST /event-actions/{id}/simulate](Customization-API#post-event-actionsidsimulate)
 
 When one of these routes is called, settings can be sent in the request body to be used when handling the action instead of those stored in the database.
+
+On the client side, it can be determined that an action is simulatable when retrieving the action schema through the `simulatable` return property.
