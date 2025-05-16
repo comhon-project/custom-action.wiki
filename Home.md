@@ -12,6 +12,7 @@ This library can be used for any type of action that requires customization.
 * [Settings](Settings)
 * [Context](Context)
 * [Actions Triggered From Events](Actions-Triggered-From-Events)
+* [Action Simulation](Action-Simulation)
 * [Customization API](Customization-API)
 * [Built-in Actions](Built‐in-Actions)
 * [Library Configuration](Library-Configuration)
