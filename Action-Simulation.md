@@ -1,6 +1,6 @@
 # Action Simulation
 
-When settings are defined, it can be difficult to ensure they are configured correctly. While the settings may be valid, the resulting behavior might differ from what is expected. A preview of the outcome is often desirable before the action is executed for real. To achieve this, the action can be simulated and its result observed.
+When defining settings, it can be difficult to ensure they are configured correctly. While the settings may be valid, the resulting behavior might differ from what is expected. A preview of the outcome is often desirable before the action is executed for real. To achieve this, the action can be simulated and its result observed.
 
 ## Prerequisite
 
