@@ -33,12 +33,19 @@ When faking data, the database should not be modified, only temporary data shoul
 
 To mark an action as simulatable, the custom action class must implement the interface `SimulatableInterface` and you will have to implement the method `simulate`. Note that dependencies can be type-hinted on the `simulate` method. These dependencies are automatically injected by the Laravel [service container](https://laravel.com/docs/master/container).
 
+Obviously, the simulate method should use all or almost all the code that is used when the action is actually handled, otherwise, the simulation would be pointless. 
+
 ```php
     public function simulate(MyInjectedDependency $dependency)
     {
-        return [
-            'result' => 'simulation done '.$dependency->getAwesomeSuffix($this->myContextObjet)
-        ];
+        $model = $this->doMagic($dependency->getMagic());
+        return $model->toArray();
+    }
+
+    public function handle(MyInjectedDependency $dependency)
+    {
+        $model = $this->doMagic($dependency->getMagic());
+        $model->save();
     }
 ```
 
