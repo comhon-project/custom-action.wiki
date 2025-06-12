@@ -27,9 +27,7 @@ By "faking" the context, we mean instantiating an action or event by injecting f
 As you can see in the example, you can use [factories](https://laravel.com/docs/master/eloquent-factories) to easily create fake data.
 When faking data, the database should not be modified, only temporary data should be instantiated.
 
-**Note:** The entire simulation process is performed within a database transaction to prevent any permanent changes. Although data can be stored during faking, it is not recommended.
-
-**Note:** When using factories, be aware that even if you use the `make` method, dependencies may still be stored in the database.
+**Note:** The entire simulation process is performed within a database transaction to prevent any permanent changes. Therefore, you can still apply changes to the database, any changes will be rolled back.
 
 ### Define the simulation
 
