@@ -137,21 +137,25 @@ Example:
     [
       ["value_1", {"key_1": 5}],
       ["value_2", "value_3"],
-      ["value_4"],
+      ["value_4"]
     ],
     [
       [{"key_1": 10}],
-      ["value_5"],
+      ["value_5"]
+    ],
+    [
+      ["value_6"]
     ]
   ]
 }
 ```
-5 simulations will be executed with following states:
+6 simulations will be executed with following states:
 -   `value_1`, `value_2`, `value_4`
 -   `value_1`, `value_3`, `value_4`
 -   `{"key_1": 5}`, `value_2`, `value_4`
 -   `{"key_1": 5}`, `value_3`, `value_4`
 -   `{"key_1": 10}`, `value_5`
+-   `value_6`
 
 There are some syntax shortcuts to simplify the `states` value: 
 ```json
