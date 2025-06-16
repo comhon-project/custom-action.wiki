@@ -62,3 +62,141 @@ When one of these routes is called, settings can be sent in the request body to 
 
 On the client side, it can be determined that an action is simulatable when retrieving the action schema through the `simulatable` return property.  
 -   [GET /actions/{type}/schema](Customization-API#get-actionstypeschema)
+
+## States
+
+As custom actions may have different outcomes depending on the [context](Context), the simulation should be performed across several states. Therefore, when you execute a simulation you can specify several states that will permit to build several contexts.
+
+### Build context with a state
+
+A state is defined by a set of one or more values. State values will be injected to the `fake` method (defined on a custom action or on a custom event). You will be able to define your context as you want with the injected state.
+
+A state value can be either
+-   a simple string
+-   an array with only one key and an associated value.
+
+implementation example:
+
+```php
+    public static function fake(?array $state = null): static
+    {
+        $dependencyCount = 1;
+        $modelState = [];
+        foreach ($state as $value) {
+            if (is_array($value)) {
+                match (array_key_first($value)) {
+                    'dependency_count' => $dependencyCount = $value['dependency_count'],
+                }
+            } else {
+                match ($value) {
+                    'status_verified' => $modelState['verified_at'] = Carbon::now(),
+                }
+            }
+        }
+        $model = MyModel::factory($modelState)
+            ->has(MyDependency::factory()->count($dependencyCount))
+            ->create();
+
+        return new static($model);
+    }
+```
+
+### State definition
+
+To enable several states to simulate action, A custom action must implement the interface `HasFakeStateInterface` and must implement the method `getFakeStateSchema`. The return of this function will permit to validate the given states accross the API to simulate an action.
+
+There are two way to define a state value:
+-   When a state value is a simple string you just have to define a value without a key.
+-   When a state value is a key/value peer you must define a key and associate a [validation](https://laravel.com/docs/master/validation) as value.
+
+```php
+    public static function getFakeStateSchema(): array
+    {
+        return [
+            'status_verified',
+            'dependency_count' => 'integer|min:1',
+        ];
+    }
+```
+
+On the client side, it can be determined that an action can be simulated with several states when retrieving the action schema through the `fake_state_schema` return property.  
+-   [GET /actions/{type}/schema](Customization-API#get-actionstypeschema)
+
+if `fake_state_schema` is not null that means the action can be tested with several states across the API.
+
+### Simulate with states
+
+#### Request
+
+to simulate action with several states, you will have to send the `states` input. The `states` input is a list of states and each of them is a matrix of state values.
+
+Example:
+```json
+{
+  "settings": {...},
+  "localized_settings": {...},
+  "locale": ...,
+  "states": [
+    [
+      ["value_1", {"key_1": 5}],
+      ["value_2", "value_3"],
+      ["value_4"],
+    ],
+    [
+      [{"key_1": 10}],
+      ["value_5"],
+    ]
+  ]
+}
+```
+5 simulations will be executed with following states:
+-   `value_1`, `value_2`, `value_4`
+-   `value_1`, `value_3`, `value_4`
+-   `{"key_1": 5}`, `value_2`, `value_4`
+-   `{"key_1": 5}`, `value_3`, `value_4`
+-   `{"key_1": 10}`, `value_5`
+
+There are some syntax shortcuts to simplify the `states` value: 
+```json
+{
+  "states": [
+    "value_1",
+    {"key_1": 5},
+    ["value_2"],
+    [{"key_1": 10}],
+  ]
+}
+```
+is equivalent to : 
+```json
+{
+  "states": [
+    [["value_1"]],
+    [[{"key_1": 5}]],
+    [["value_2"]],
+    [[{"key_1": 10}]],
+  ]
+}
+```
+
+#### Response
+
+the response will contains an array of simulations results.
+
+```json
+{
+  'data' => [
+    {
+      "success": true,
+      "result": {"some": "data"},
+      "state": ["state_value_1", "state_value_2"],
+    },
+    {
+      "success": false,
+      "message": "some message",
+      "state": ["state_value_3"],
+    },
+    ...
+  ]
+}
+```
