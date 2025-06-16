@@ -133,12 +133,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Response Body**:
 
-| Name    | Type    | Description                                                                 |
-| ------- | ------- | --------------------------------------------------------------------------- |
-| success | boolean | true if simulation is successful                                            |
-| result  | object  | the return of the simulation                                                |
-| message | string  | an error message if the simulation failed                                   |
-| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode) |
+| Name    | Type    | Description                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------ |
+| success | boolean | true if simulation is successful                                               |
+| result  | object  | the return of the simulation                                                   |
+| message | string  | an error message if the simulation failed (only if error thrown is renderable) |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode)    |
 
 ---
 
@@ -444,9 +444,9 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Response Body**:
 
-| Name    | Type    | Description                                                                 |
-| ------- | ------- | --------------------------------------------------------------------------- |
-| success | boolean | true if simulation is successful                                            |
-| result  | object  | the return of the simulation                                                |
-| message | string  | an error message if the simulation failed                                   |
-| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode) |
+| Name    | Type    | Description                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------ |
+| success | boolean | true if simulation is successful                                               |
+| result  | object  | the return of the simulation                                                   |
+| message | string  | an error message if the simulation failed (only if error thrown is renderable) |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode)    |
