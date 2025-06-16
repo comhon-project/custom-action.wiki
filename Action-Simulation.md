@@ -128,14 +128,11 @@ if `fake_state_schema` is not null that means the action can be tested with seve
 
 #### Request
 
-to simulate action with several states, you will have to send the `states` input. The `states` input is a list of states and each of them is a matrix of state values.
+To simulate action with several states, you will have call `simulate` routes mentioned earlier but with the additional `states` input. The `states` input is a list of states and each one of them is a matrix of state values.
 
 Example:
 ```json
 {
-  "settings": {...},
-  "localized_settings": {...},
-  "locale": ...,
   "states": [
     [
       ["value_1", {"key_1": 5}],
@@ -194,8 +191,7 @@ The response will contains an array of simulations results.
     "success": false,
     "message": "some message",
     "state": ["state_value_3"],
-  },
-  ...
+  }
 ]
 ```
 (the array of result may be encapsuled in a `data` key)
