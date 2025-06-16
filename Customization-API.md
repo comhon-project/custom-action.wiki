@@ -131,6 +131,15 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
 
+**Response Body**:
+
+| Name    | Type    | Description                                                                 |
+| ------- | ------- | --------------------------------------------------------------------------- |
+| success | boolean | true if simulation is successful                                            |
+| result  | object  | the return of the simulation                                                |
+| message | string  | an error message if the simulation failed                                   |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode) |
+
 ---
 
 ### 3. Default Settings
@@ -432,3 +441,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 | locale             | string | false    | the locale of the given localized_settings |
 
 if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
+
+**Response Body**:
+
+| Name    | Type    | Description                                                                 |
+| ------- | ------- | --------------------------------------------------------------------------- |
+| success | boolean | true if simulation is successful                                            |
+| result  | object  | the return of the simulation                                                |
+| message | string  | an error message if the simulation failed                                   |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode) |
