@@ -82,7 +82,7 @@ implementation example:
     {
         $dependencyCount = 1;
         $modelState = [];
-        foreach ($state as $value) {
+        foreach ($state ?? [] as $value) {
             if (is_array($value)) {
                 match (array_key_first($value)) {
                     'dependency_count' => $dependencyCount = $value['dependency_count'],
@@ -103,7 +103,7 @@ implementation example:
 
 ### State definition
 
-To enable several states to simulate action, A custom action must implement the interface `HasFakeStateInterface` and must implement the method `getFakeStateSchema`. The return of this function will permit to validate the given states accross the API to simulate an action.
+To enable several states to simulate action, A custom action or a custom event must implement the interface `HasFakeStateInterface` and must implement the method `getFakeStateSchema`. The return of this function will permit to validate the given states accross the API to simulate an action.
 
 There are two way to define a state value:
 -   When a state value is a simple string you just have to define a value without a key.
@@ -181,22 +181,21 @@ is equivalent to :
 
 #### Response
 
-the response will contains an array of simulations results.
+The response will contains an array of simulations results.
 
 ```json
-{
-  'data' => [
-    {
-      "success": true,
-      "result": {"some": "data"},
-      "state": ["state_value_1", "state_value_2"],
-    },
-    {
-      "success": false,
-      "message": "some message",
-      "state": ["state_value_3"],
-    },
-    ...
-  ]
-}
+[
+  {
+    "success": true,
+    "result": {"some": "data"},
+    "state": ["state_value_1", "state_value_2"],
+  },
+  {
+    "success": false,
+    "message": "some message",
+    "state": ["state_value_3"],
+  },
+  ...
+]
 ```
+(the array of result may be encapsuled in a `data` key)
