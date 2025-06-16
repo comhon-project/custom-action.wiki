@@ -1,201 +1,454 @@
-# Action Simulation
+# Customization API
 
-When defining [settings](Settings), it can be difficult to ensure they are configured correctly. While the settings may be valid, the resulting behavior might differ from what is expected. A preview of the outcome is often desirable before the action is executed for real. To achieve this, the action can be simulated and its result observed.
+This library provide a ready to use API to configure actions and there settings.
 
 ## Prerequisite
 
-Before running a simulation, a fake context for the action and the way the simulation should be handled must be defined.
+before any usage of the Customization API, you must configure :
 
-### Fake context
+- A model resolver (see [Model Resolver](Library-Core#model-resolver))
+- A Catalog that list usable manual actions if you use manual actions (see [Manual Actions Catalog](Library-Core#manual-actions-catalog))
+- A Catalog that list usable events if you use event actions (see [Events Catalog](Library-Core#events-catalog))
 
-Actions that implement `CustomActionInterface` and events that implement `CustomEventInterface` can be faked depending if the action is a manual action or an action triggered from event (event action).
+Note: In the Customization API you will always use unique names, NOT php class names.
 
--   for manual action you will have to fake the action
--   for event action you will have to fake the event
+Note: For routes that use `{type}` in there path, the type is actually a unique name of an action class.
 
-By "faking" the context, we mean instantiating an action or event by injecting fake data into the object as its [context](Context). To do so, the class must implements the interface `FakableInterface` and you will have to implements the static method `fake`.
+Note: Response body will be wrapped or not in a `data` key according your application configuration (see [Data Wrapping](https://laravel.com/docs/master/eloquent-resources#data-wrapping)).
 
-```php
-    public function __construct(public MyContextObjet $myContextObjet){}
+Note: You can configure API by updating some values in the [config file](Library-Configuration).
 
-    public static function fake(): static
-    {
-        return new static(MyContextObjet::factory()->make());
-    }
+## Authorization
+
+There are two ways to manage Customization API access authorizations.
+
+### Middleware
+
+You can configure [middlewares](https://laravel.com/docs/master/middleware) that will run before accessing the API. To do so, you just have to update the [Configuration file](Library-Configuration).
+
+### Policies
+
+You can publish the policies files with:
+
+```bash
+php artisan vendor:publish --tag="custom-action-policies"
 ```
 
-As you can see in the example, you can use [factories](https://laravel.com/docs/master/eloquent-factories) to easily create fake data.
-When faking data, the database should not be modified, only temporary data should be instantiated.
+You will be able to configure authorizations to access each route of the Customization API.
 
-**Note:** The entire simulation process is performed within a database transaction to prevent any permanent changes. Therefore, you can still apply changes to the database, any changes will be rolled back.
+Note: You will have to set the `use_policies` to `true` in the [config file](Library-Configuration).
 
-### Define the simulation
+## Endpoints Overview
 
-To mark an action as simulatable, the custom action class must implement the interface `SimulatableInterface` and you will have to implement the method `simulate`. Note that dependencies can be type-hinted on the `simulate` method. These dependencies are automatically injected by the Laravel [service container](https://laravel.com/docs/master/container).
+### 1. Actions
 
-Obviously, the simulate method should use all or almost all the code that is used when the action is actually handled, otherwise, the simulation would be pointless. 
+#### `GET /actions/{type}/schema`
 
-```php
-    public function simulate(MyInjectedDependency $dependency)
-    {
-        $model = $this->doMagic($dependency->getMagic());
-        return $model->toArray();
-    }
+**Description**: Retrieve the schema for a specific action type.
 
-    public function handle(MyInjectedDependency $dependency)
-    {
-        $model = $this->doMagic($dependency->getMagic());
-        $model->save();
-    }
-```
+**Query Parameters**:
 
-The return value of the `simulate` method will be sent as the API response.
+| Name          | Type   | Description                                                                                                                                                                 |
+| ------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| event_context | string | a unique name of an event. actually when an action is triggered by an event, some of its settings may be defined based on this event (should be sent only for event action) |
 
-## Execute the simulation
+**Response Body**:
 
-The customization API allows the consumer to simulate an action, they just have to call either :
+| Name                                    | Type    | Description                                                                          |
+| --------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| settings_schema                         | object  | schema that describe all customizable settings                                       |
+| localized_settings_schema               | object  | schema that describe all customizable settings that are related to a specific locale |
+| context_schema                          | object  | schema that describe all context values                                              |
+| translatable_context                    | array   | list of all context values that are translatable                                     |
+| context_keys_ignored_for_scoped_setting | array   | context keys that can't be used to resolve scoped settings                           |
+| simulatable                             | boolean | determine whether the action can be simulated                                        |
 
--   [POST /manual-actions/{type}/simulate](Customization-API#post-manual-actionstypesimulate)
--   [POST /event-actions/{id}/simulate](Customization-API#post-event-actionsidsimulate)
+---
 
-When one of these routes is called, settings can be sent in the request body to be used when handling the action instead of those stored in the database.
+### 2. Manual Actions
 
-On the client side, it can be determined that an action is simulatable when retrieving the action schema through the `simulatable` return property.  
--   [GET /actions/{type}/schema](Customization-API#get-actionstypeschema)
+#### `GET /manual-actions`
 
-## States
+**Description**: Get the list of allowed manual action types.
 
-As custom actions may have different outcomes depending on the [context](Context), the simulation should be performed across several states. Therefore, when you execute a simulation you can specify several states that will permit to build several contexts.
+#### `GET /manual-actions/{type}`
 
-### Build context with a state
+**Description**: Get details for a specific manual action type (including default settings).
 
-A state is defined by a set of one or more values. State values will be injected to the `fake` method (defined on a custom action or on a custom event). You will be able to define your context as you want with the injected state.
+**Response Body**:
 
-A state value can be either
--   a simple string
--   an array with only one key and an associated value.
+| Name                     | Type              | Description                       |
+| ------------------------ | ----------------- | --------------------------------- |
+| type                     | string            | action type (unique name)         |
+| default_setting          | object (nullable) | the default setting of the action |
+| default_setting.id       | integer           | the default setting identifier    |
+| default_setting.settings | object            | settings by key-value             |
 
-implementation example:
+#### `GET /manual-actions/{type}/scoped-settings`
 
-```php
-    public static function fake(?array $state = null): static
-    {
-        $dependencyCount = 1;
-        $modelState = [];
-        foreach ($state ?? [] as $value) {
-            if (is_array($value)) {
-                match (array_key_first($value)) {
-                    'dependency_count' => $dependencyCount = $value['dependency_count'],
-                }
-            } else {
-                match ($value) {
-                    'status_verified' => $modelState['verified_at'] = Carbon::now(),
-                }
-            }
-        }
-        $model = MyModel::factory($modelState)
-            ->has(MyDependency::factory()->count($dependencyCount))
-            ->create();
+**Description**: Get a list of scoped settings for a specific manual action type.
 
-        return new static($model);
-    }
-```
+**Response Body**:
 
-### State definition
+| Name    | Type    | Description                    |
+| ------- | ------- | ------------------------------ |
+| \*      | array   |                                |
+| \*.id   | integer | the scoped setting identifier  |
+| \*.name | string  | the name of the scoped setting |
 
-To enable several states to simulate action, A custom action or a custom event must implement the interface `HasFakeStateInterface` and must implement the method `getFakeStateSchema`. The return of this function will permit to validate the given states accross the API to simulate an action.
+#### `POST /manual-actions/{type}/default-settings`
 
-There are two way to define a state value:
--   When a state value is a simple string you just have to define a value without a key.
--   When a state value is a key/value peer you must define a key and associate a [validation](https://laravel.com/docs/master/validation) as value.
+**Description**: Store default settings for a specific manual action type.
 
-```php
-    public static function getFakeStateSchema(): array
-    {
-        return [
-            'status_verified',
-            'dependency_count' => 'integer|min:1',
-        ];
-    }
-```
+**Request Body**:
 
-On the client side, it can be determined that an action can be simulated with several states when retrieving the action schema through the `fake_state_schema` return property.  
--   [GET /actions/{type}/schema](Customization-API#get-actionstypeschema)
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
 
-if `fake_state_schema` is not null that means the action can be tested with several states across the API.
+#### `POST /manual-actions/{type}/scoped-settings`
 
-### Simulate with states
+**Description**: Store scoped settings for a specific manual action type.
 
-#### Request
+**Request Body**:
 
-To simulate action with several states, you will have call `simulate` routes mentioned earlier but with the additional `states` input. The `states` input is a list of states and each one of them is a matrix of state values.
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
 
-Example:
-```json
-{
-  "states": [
-    [
-      ["value_1", {"key_1": 5}],
-      ["value_2", "value_3"],
-      ["value_4"]
-    ],
-    [
-      [{"key_1": 10}],
-      ["value_5"]
-    ],
-    [
-      ["value_6"]
-    ]
-  ]
-}
-```
-6 simulations will be executed with following states:
--   `value_1`, `value_2`, `value_4`
--   `value_1`, `value_3`, `value_4`
--   `{"key_1": 5}`, `value_2`, `value_4`
--   `{"key_1": 5}`, `value_3`, `value_4`
--   `{"key_1": 10}`, `value_5`
--   `value_6`
+#### `POST /manual-actions/{type}/simulate`
 
-There are some syntax shortcuts to simplify the `states` value: 
-```json
-{
-  "states": [
-    "value_1",
-    {"key_1": 5},
-    ["value_2"],
-    [{"key_1": 10}],
-  ]
-}
-```
-is equivalent to : 
-```json
-{
-  "states": [
-    [["value_1"]],
-    [[{"key_1": 5}]],
-    [["value_2"]],
-    [[{"key_1": 10}]],
-  ]
-}
-```
+**Description**: Simulate an action handling. Typically, it allows you to verify that the settings are properly defined.
 
-#### Response
+**Request Body**:
 
-The response will contains an array of simulations results.
+| Name               | Type   | Required | Description                                                                              |
+| ------------------ | ------ | -------- | ---------------------------------------------------------------------------------------- |
+| settings           | object | false    | settings by key-value                                                                    |
+| localized_settings | object | false    | localized_settings by key-value                                                          |
+| locale             | string | false    | the locale of the given localized_settings                                               |
+| states             | array  | false    | to kown how to simulate with states see [states](Action-Simulation#simulate-with-states) |
 
-```json
-[
-  {
-    "success": true,
-    "result": {"some": "data"},
-    "state": ["state_value_1", "state_value_2"],
-  },
-  {
-    "success": false,
-    "message": "some message",
-    "state": ["state_value_3"],
-  }
-]
-```
-(the array of result may be encapsuled in a `data` key)
+if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
+
+**Response Body**:
+
+| Name    | Type    | Description                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------ |
+| success | boolean | true if simulation is successful                                               |
+| result  | object  | the return of the simulation                                                   |
+| message | string  | an error message if the simulation failed (only if error thrown is renderable) |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode)    |
+
+---
+
+### 3. Default Settings
+
+#### `GET /default-settings/{id}`
+
+**Description**: Retrieve a specific default setting.
+
+**Response Body**:
+
+| Name     | Type    | Description                    |
+| -------- | ------- | ------------------------------ |
+| id       | integer | the default setting identifier |
+| settings | object  | settings by key-value          |
+
+#### `PUT /default-settings/{id}`
+
+**Description**: Update a specific default setting.
+
+**Request Body**:
+
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
+
+#### `GET /default-settings/{id}/localized-settings`
+
+**Description**: Get a list of localized settings for a specific default setting.
+
+**Response Body**:
+
+| Name      | Type    | Description                      |
+| --------- | ------- | -------------------------------- |
+| \*        | array   |                                  |
+| \*.id     | integer | the localized setting identifier |
+| \*.locale | string  | the localized setting locale     |
+
+#### `POST /default-settings/{id}/localized-settings`
+
+**Description**: Store localized settings for a specific default setting.
+
+**Request Body**:
+
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
+
+---
+
+### 4. Scoped Settings
+
+#### `GET /scoped-settings/{id}`
+
+**Description**: Retrieve a specific scoped setting.
+
+**Response Body**:
+
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
+
+#### `PUT /scoped-settings/{id}`
+
+**Description**: Update a specific scoped setting.
+
+**Request Body**:
+
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
+
+#### `DELETE /scoped-settings/{id}`
+
+**Description**: Delete a specific scoped setting.
+
+#### `GET /scoped-settings/{id}/localized-settings`
+
+**Description**: Get a list of localized settings for a specific scoped setting.
+
+**Response Body**:
+
+| Name      | Type    | Description                      |
+| --------- | ------- | -------------------------------- |
+| \*        | array   |                                  |
+| \*.id     | integer | the localized setting identifier |
+| \*.locale | string  | the localized setting locale     |
+
+#### `POST /scoped-settings/{id}/localized-settings`
+
+**Description**: Store localized settings for a specific scoped setting.
+
+**Request Body**:
+
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
+
+---
+
+### 5. Localized Settings
+
+#### `GET /localized-settings/{id}`
+
+**Description**: Retrieve a specific localized setting.
+
+**Response Body**:
+
+| Name     | Type    | Description                      |
+| -------- | ------- | -------------------------------- |
+| id       | integer | the localized setting identifier |
+| locale   | string  | the localized setting locale     |
+| settings | object  | settings by key-value            |
+
+#### `PUT /localized-settings/{id}`
+
+**Description**: Update a specific localized setting.
+
+**Request Body**:
+
+| Name     | Type   | Description                  |
+| -------- | ------ | ---------------------------- |
+| locale   | string | the localized setting locale |
+| settings | object | settings by key-value        |
+
+#### `DELETE /localized-settings/{id}`
+
+**Description**: Delete a specific localized setting.
+
+---
+
+### 6. Events
+
+#### `GET /events`
+
+**Description**: Get the list of allowed events.
+
+#### `GET /events/{event}/schema`
+
+**Description**: Retrieve the schema for a specific event.
+
+**Response Body**:
+
+| Name                 | Type    | Description                                      |
+| -------------------- | ------- | ------------------------------------------------ |
+| context_schema       | object  | schema that describe all context values          |
+| translatable_context | array   | list of all context values that are translatable |
+| allowed_actions      | array   | all actions that can be triggered by the event   |
+| fakable              | boolean | determine whether the event can be faked         |
+
+#### `GET /events/{event}/listeners`
+
+**Description**: Get a list of listeners for a specific event.
+
+**Response Body**:
+
+| Name     | Type    | Description                                                                     |
+| -------- | ------- | ------------------------------------------------------------------------------- |
+| \*       | array   |                                                                                 |
+| \*.id    | integer | the event listener identifier                                                   |
+| \*.event | string  | the event that trigger event listener                                           |
+| \*.name  | string  | the name of the event listener                                                  |
+| \*.scope | object  | scope by path-value (path being the path to a context value using dot notation) |
+
+#### `POST /events/{event}/listeners`
+
+**Description**: Store a new listener for a specific event.
+
+**Request Body**:
+
+| Name  | Type   | Description                                                                     |
+| ----- | ------ | ------------------------------------------------------------------------------- |
+| name  | string | the name of the event listener                                                  |
+| scope | object | scope by path-value (path being the path to a context value using dot notation) |
+
+---
+
+### 7. Event Listeners
+
+#### `PUT /event-listeners/{id}`
+
+**Description**: Update a specific event listener.
+
+**Request Body**:
+
+| Name  | Type   | Description                                                                     |
+| ----- | ------ | ------------------------------------------------------------------------------- |
+| scope | object | scope by path-value (path being the path to a context value using dot notation) |
+| name  | string | the name of the event listener                                                  |
+
+#### `DELETE /event-listeners/{id}`
+
+**Description**: Delete a specific event listener.
+
+#### `GET /event-listeners/{id}/actions`
+
+**Description**: Get a list of actions associated with a specific event listener.
+
+**Response Body**:
+
+| Name    | Type    | Description                  |
+| ------- | ------- | ---------------------------- |
+| \*      | array   |                              |
+| \*.id   | integer | the event action identifier  |
+| \*.type | string  | the type of the event action |
+| \*.name | string  | the name of the event action |
+
+#### `POST /event-listeners/{id}/actions`
+
+**Description**: Store a new action for a specific event listener.
+
+**Request Body**:
+
+| Name     | Type   | Required | Description                                            |
+| -------- | ------ | -------- | ------------------------------------------------------ |
+| type     | string | true     | the type of the event action                           |
+| name     | string | true     | the name of the event action                           |
+| settings | object | false    | settings by key-value (used to create default setting) |
+
+---
+
+### 8. Event Actions
+
+#### `GET /event-actions/{id}`
+
+**Description**: Retrieve details of a specific event action (including default settings).
+
+**Response Body**:
+
+| Name                     | Type    | Description                       |
+| ------------------------ | ------- | --------------------------------- |
+| id                       | integer | the event action identifier       |
+| type                     | string  | the type of the event action      |
+| name                     | string  | the name of the event action      |
+| default_setting          | object  | the default setting of the action |
+| default_setting.id       | integer | the default setting identifier    |
+| default_setting.settings | object  | settings by key-value             |
+
+#### `PUT /event-actions/{id}`
+
+**Description**: Update a specific event action.
+
+**Request Body**:
+
+| Name | Type   | Description                  |
+| ---- | ------ | ---------------------------- |
+| name | string | the name of the event action |
+
+#### `DELETE /event-actions/{id}`
+
+**Description**: Delete a specific event action.
+
+#### `GET /event-actions/{id}/scoped-settings`
+
+**Description**: Get a list of scoped settings for a specific event action.
+
+**Response Body**:
+
+| Name    | Type    | Description                    |
+| ------- | ------- | ------------------------------ |
+| \*      | array   |                                |
+| \*.id   | integer | the scoped setting identifier  |
+| \*.name | string  | the name of the scoped setting |
+
+#### `POST /event-actions/{id}/default-settings`
+
+**Description**: Store default settings for a specific event action.
+
+**Request Body**:
+
+| Name     | Type   | Description           |
+| -------- | ------ | --------------------- |
+| settings | object | settings by key-value |
+
+#### `POST /event-actions/{id}/scoped-settings`
+
+**Description**: Store scoped settings for a specific event action.
+
+**Request Body**:
+
+| Name     | Type   | Description                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------- |
+| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object | settings by key-value                                                           |
+
+#### `POST /event-actions/{id}/simulate`
+
+**Description**: Simulate an action handling. Typically, it allows you to verify that the settings are properly defined.
+
+**Request Body**:
+
+| Name               | Type   | Required | Description                                                                              |
+| ------------------ | ------ | -------- | ---------------------------------------------------------------------------------------- |
+| settings           | object | false    | settings by key-value                                                                    |
+| localized_settings | object | false    | localized_settings by key-value                                                          |
+| locale             | string | false    | the locale of the given localized_settings                                               |
+| states             | array  | false    | to kown how to simulate with states see [states](Action-Simulation#simulate-with-states) |
+
+if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
+
+**Response Body**:
+
+| Name    | Type    | Description                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------ |
+| success | boolean | true if simulation is successful                                               |
+| result  | object  | the return of the simulation                                                   |
+| message | string  | an error message if the simulation failed (only if error thrown is renderable) |
+| trace   | array   | the stack trace if the simulation failed (only if the app is in debug mode)    |
