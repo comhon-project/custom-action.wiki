@@ -179,3 +179,23 @@ is equivalent to :
   ]
 }
 ```
+
+#### Response
+
+The response will contains an array of simulations results.
+
+```json
+[
+  {
+    "success": true,
+    "result": {"some": "data"},
+    "state": ["state_value_1", "state_value_2"],
+  },
+  {
+    "success": false,
+    "message": "some message",
+    "state": ["state_value_3"],
+  }
+]
+```
+(the array of result may be encapsuled in a `data` key)
