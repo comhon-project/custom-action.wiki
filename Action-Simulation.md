@@ -182,7 +182,7 @@ is equivalent to :
 
 #### Response
 
-The response will contains an array of simulations results.
+The response will contain an array of simulations results.
 
 ```json
 [
