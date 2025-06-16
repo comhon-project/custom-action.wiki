@@ -123,11 +123,12 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 **Request Body**:
 
-| Name               | Type   | Required | Description                                |
-| ------------------ | ------ | -------- | ------------------------------------------ |
-| settings           | object | false    | settings by key-value                      |
-| localized_settings | object | false    | localized_settings by key-value            |
-| locale             | string | false    | the locale of the given localized_settings |
+| Name               | Type   | Required | Description                                                                    |
+| ------------------ | ------ | -------- | ------------------------------------------------------------------------------ |
+| settings           | object | false    | settings by key-value                                                          |
+| localized_settings | object | false    | localized_settings by key-value                                                |
+| locale             | string | false    | the locale of the given localized_settings                                     |
+| states             | array  | false    | to kown how to use states see [states](Action-Simulation#simulate-with-states) |
 
 if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
 
@@ -434,11 +435,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Request Body**:
 
-| Name               | Type   | Required | Description                                |
-| ------------------ | ------ | -------- | ------------------------------------------ |
-| settings           | object | false    | settings by key-value                      |
-| localized_settings | object | false    | localized_settings by key-value            |
-| locale             | string | false    | the locale of the given localized_settings |
+| Name               | Type   | Required | Description                                                                    |
+| ------------------ | ------ | -------- | ------------------------------------------------------------------------------ |
+| settings           | object | false    | settings by key-value                                                          |
+| localized_settings | object | false    | localized_settings by key-value                                                |
+| locale             | string | false    | the locale of the given localized_settings                                     |
+| states             | array  | false    | to kown how to use states see [states](Action-Simulation#simulate-with-states) |
 
 if settings and/or localized settings are not sent, stored settings and/or localized settings will be used.
 
