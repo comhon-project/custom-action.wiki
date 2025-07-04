@@ -112,10 +112,12 @@ Note: You will have to set the `use_policies` to `true` in the [config file](Lib
 
 **Request Body**:
 
-| Name     | Type   | Description                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
-| settings | object | settings by key-value                                                           |
+| Name     | Type    | Required | Description                                                                     |
+| -------- | ------- | -------- | ------------------------------------------------------------------------------- |
+| name     | string  | true     | the scoped setting name                                                         |
+| scope    | object  | true     | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object  | true     | settings by key-value                                                           |
+| priority | integer | false    | the scoped setting priority                                                     |
 
 #### `POST /manual-actions/{type}/simulate`
 
@@ -199,10 +201,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Response Body**:
 
-| Name     | Type   | Description                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
-| settings | object | settings by key-value                                                           |
+| Name     | Type    | Description                                                                     |
+| -------- | ------- | ------------------------------------------------------------------------------- |
+| name     | string  | the scoped setting name                                                         |
+| scope    | object  | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object  | settings by key-value                                                           |
+| priority | integer | the scoped setting priority                                                     |
 
 #### `PUT /scoped-settings/{id}`
 
@@ -210,10 +214,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Request Body**:
 
-| Name     | Type   | Description                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
-| settings | object | settings by key-value                                                           |
+| Name     | Type    | Required | Description                                                                     |
+| -------- | ------- | -------- | ------------------------------------------------------------------------------- |
+| name     | string  | true     | the scoped setting name                                                         |
+| scope    | object  | true     | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object  | true     | settings by key-value                                                           |
+| priority | integer | false    | the scoped setting priority                                                     |
 
 #### `DELETE /scoped-settings/{id}`
 
@@ -424,10 +430,12 @@ if settings and/or localized settings are not sent, stored settings and/or local
 
 **Request Body**:
 
-| Name     | Type   | Description                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------- |
-| scope    | object | scope by path-value (path being the path to a context value using dot notation) |
-| settings | object | settings by key-value                                                           |
+| Name     | Type    | Required | Description                                                                     |
+| -------- | ------- | -------- | ------------------------------------------------------------------------------- |
+| name     | string  | true     | the scoped setting name                                                         |
+| scope    | object  | true     | scope by path-value (path being the path to a context value using dot notation) |
+| settings | object  | true     | settings by key-value                                                           |
+| priority | integer | false    | the scoped setting priority                                                     |
 
 #### `POST /event-actions/{id}/simulate`
 
