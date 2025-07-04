@@ -184,6 +184,6 @@ You can enforce the use of specific settings during action handling. More precis
 
 ```php
 $action = new SendMyFirstEmail($arg);
-$action->forceSetting();
+$action->forceSetting($forcedSetting);
 $action->handle();
 ```
