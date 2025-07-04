@@ -66,6 +66,21 @@ To be selected, all key-value pairs in the scope of a `ScopedSetting` must match
 
 You can associate as many `ScopedSetting` as you want to an action.
 
+### Priority
+
+A priority can be defined on a scoped setting.
+
+```php
+$scopedSetting = new ScopedSetting([
+    'name' => 'vip-scope',
+    'scope' => ['is_vip' => true],
+    'settings' => ['from' => 'jane.doe@my-company.com'],
+    'priority' => 10 // optional
+]);
+```
+
+When handling an action, if several scoped settings match the context, the one with the highest priority will be chosen.
+
 ## Localized Settings
 
 Localized settings are settings that are configured according a locale. They can be associated to a default setting or a scoped setting.
@@ -149,7 +164,7 @@ Note: If you want to use scoped settings, your action class must implement `Expo
 
 ## Scoped Settings conflicts
 
-Sometimes a called action may have a context that match several scoped settings. By default, an exception is thrown, but you can define your own "scoped settings resolver" to give your action the chance to choose the right scope and complete successfully. To do so, you will need to define a function called `resolveScopedSettings` that must return an instance of `Illuminate\Database\Eloquent\Model\Setting`. It will be called with an array of possible settings as the first parameter.
+Sometimes a called action may have a context that match several scoped settings with the same priority. By default, an exception is thrown, but you can define your own "scoped settings resolver" to give your action the chance to choose the right scope and complete successfully. To do so, you will need to define a function called `resolveScopedSettings` that must return an instance of `Illuminate\Database\Eloquent\Model\Setting`. It will be called with an array of possible settings as the first parameter.
 
 ```php
 use Illuminate\Database\Eloquent\Model\Setting;
@@ -161,4 +176,14 @@ class SendMyFirstEmail implements CustomActionInterface
         return reset($possibleSettings); // return the first setting
     }
 }
+```
+
+## Force settings
+
+You can enforce the use of specific settings during action handling. More precisely, the `getSetting()` function will return the specified setting.
+
+```php
+$action = new SendMyFirstEmail($arg);
+$action->forceSetting();
+$action->handle();
 ```
