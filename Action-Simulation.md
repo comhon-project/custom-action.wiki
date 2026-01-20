@@ -20,14 +20,24 @@ By "faking" the context, we mean instantiating an action or event by injecting f
 
     public static function fake(): static
     {
-        return new static(MyContextObjet::factory()->make());
+        return new static(MyContextObjet::factory()->create());
     }
 ```
 
-As you can see in the example, you can use [factories](https://laravel.com/docs/master/eloquent-factories) to easily create fake data.
-When faking data, the database should not be modified, only temporary data should be instantiated.
+**Note:** The entire simulation process is performed within a database transaction to prevent any permanent changes. Therefore, you can apply changes to the database safely, any changes will be rolled back. If you want to be sure that the fake method is safely called in the simulation process, you can use the `isFakingSafe` or `ensureFakingSafe` method.
 
-**Note:** The entire simulation process is performed within a database transaction to prevent any permanent changes. Therefore, you can still apply changes to the database, any changes will be rolled back.
+
+```php
+use Comhon\CustomAction\Services\ActionService;
+
+    public function __construct(public MyContextObjet $myContextObjet){}
+
+    public static function fake(): static
+    {
+        ActionService::ensureFakingSafe(); // <- throw exception if not safe
+        return new static(MyContextObjet::factory()->create());
+    }
+```
 
 ### Define the simulation
 
